@@ -1,6 +1,6 @@
 {
   "name": "pixelshrink",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "private": true,
   "description": "A local-first, privacy-focused image compressor that runs entirely in the browser.",
   "type": "module",
@@ -14,7 +14,7 @@
     "url": "https://github.com/sandeshwar/image-compressor/issues"
   },
   "scripts": {
-    "test": "node --check lib.js && node --check script.js && node --check secure.js && node --check register-sw.js && node --check sw.js && node --test test/lib.test.js test/site.test.js",
+    "test": "node --check lib.js && node --check script.js && node --check theme.js && node --check motion-ui.js && node --check secure.js && node --check register-sw.js && node --check sw.js && node --test test/lib.test.js test/site.test.js",
     "serve": "python3 -m http.server 8080"
   },
   "engines": {

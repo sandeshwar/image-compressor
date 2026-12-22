@@ -1,17 +1,23 @@
 // App-shell cache for PixelShrink. Same-origin files only; images are never cached here.
-const CACHE_NAME = 'pixelshrink-v8';
+const CACHE_NAME = 'pixelshrink-v17';
 
 const PRECACHE = [
     './',
     './index.html',
+    './formats.html',
+    './compare.html',
+    './faq.html',
     './privacy.html',
     './guide.html',
     './404.html',
-    './styles.css?v=20261106',
-    './script.js?v=20261106',
-    './lib.js?v=20261106',
-    './register-sw.js?v=20261106',
-    './secure.js?v=20261106',
+    './styles.css?v=20261228',
+    './script.js?v=20261228',
+    './lib.js?v=20261228',
+    './vendor/motion.js?v=20261228',
+    './register-sw.js?v=20261228',
+    './theme.js?v=20261228',
+    './motion-ui.js?v=20261228',
+    './secure.js?v=20261228',
     './manifest.json',
     './favicon.svg',
     './favicon.ico',

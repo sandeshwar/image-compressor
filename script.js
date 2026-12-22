@@ -12,7 +12,7 @@ import {
     qualityRatio,
     resolveOutputType,
     uniqueFilename
-} from './lib.js?v=20261106';
+} from './lib.js?v=20261228';
 
 const EXTENSION_TYPES = new Map([
     ['jpg', 'image/jpeg'],
@@ -37,7 +37,9 @@ const state = {
     cancelRequested: false,
     nextId: 1,
     dragDepth: 0,
-    preview: null
+    preview: null,
+    compareMode: 'split',
+    lastSettingsKey: null
 };
 
 let els = null;
@@ -46,17 +48,25 @@ function init() {
     els = {
         dropzone: document.getElementById('dropzone'),
         dropzoneTitle: document.getElementById('dropzone-title'),
+        heroSelectBtn: document.getElementById('hero-select-btn'),
+        trySampleBtn: document.getElementById('try-sample-btn'),
+        dragOverlay: document.getElementById('drag-overlay'),
         fileInput: document.getElementById('file-input'),
         workspace: document.getElementById('workspace'),
         settingsFieldset: document.getElementById('settings-fieldset'),
+        qualityField: document.getElementById('quality-field'),
+        qualityRangeWrap: document.getElementById('quality-range-wrap'),
         quality: document.getElementById('quality'),
         qualityValue: document.getElementById('quality-value'),
-        format: document.getElementById('format'),
+        qualityHint: document.getElementById('quality-hint'),
+        presetButtons: Array.from(document.querySelectorAll('.preset-btn[data-quality]')),
+        formatGroup: document.getElementById('format-group'),
         formatHint: document.getElementById('format-hint'),
-        resize: document.getElementById('resize'),
+        resizeGroup: document.getElementById('resize-group'),
         customSize: document.getElementById('custom-size'),
         customWidth: document.getElementById('custom-width'),
         customHeight: document.getElementById('custom-height'),
+        staleNote: document.getElementById('stale-note'),
         compressButton: document.getElementById('compress-button'),
         compressButtonLabel: document.getElementById('compress-button-label'),
         cancelButton: document.getElementById('cancel-button'),
@@ -74,14 +84,32 @@ function init() {
         statusText: document.getElementById('status-text'),
         statusIcon: document.querySelector('#status .status-icon use'),
         summary: document.getElementById('summary'),
+        summaryPct: document.getElementById('summary-pct'),
         summaryText: document.getElementById('summary-text'),
         summarySub: document.getElementById('summary-sub'),
+        summaryMeterFill: document.getElementById('summary-meter-fill'),
         summaryIcon: document.querySelector('#summary .summary-icon use'),
         downloadAll: document.getElementById('download-all'),
         fileList: document.getElementById('file-list'),
         previewDialog: document.getElementById('preview-dialog'),
         previewTitle: document.getElementById('preview-title'),
         previewImage: document.getElementById('preview-image'),
+        previewOriginalSplit: document.getElementById('preview-original-split'),
+        previewResultSplit: document.getElementById('preview-result-split'),
+        previewOriginalSide: document.getElementById('preview-original-side'),
+        previewResultSide: document.getElementById('preview-result-side'),
+        sideOriginalSize: document.getElementById('side-original-size'),
+        sideResultSize: document.getElementById('side-result-size'),
+        compareSplitView: document.getElementById('compare-split-view'),
+        compareSideView: document.getElementById('compare-side-view'),
+        compareSingleView: document.getElementById('compare-single-view'),
+        compareScrubber: document.getElementById('compare-scrubber'),
+        compareModes: document.getElementById('compare-modes'),
+        compareModeButtons: Array.from(document.querySelectorAll('[data-compare-mode]')),
+        previewStatOriginal: document.getElementById('preview-stat-original'),
+        previewStatCompressed: document.getElementById('preview-stat-compressed'),
+        previewStatSaved: document.getElementById('preview-stat-saved'),
+        previewStatDims: document.getElementById('preview-stat-dims'),
         previewMeta: document.getElementById('preview-meta'),
         previewNote: document.getElementById('preview-note'),
         previewDownload: document.getElementById('preview-download'),
@@ -96,9 +124,10 @@ function init() {
     els.customHeight.max = String(MAX_DIMENSION);
 
     bindEvents();
-    updateQualityLabel();
-    updateFormatHint();
+    updateQualityUI();
+    updateFormatUI();
     updateResizeFields();
+    setCompareMode(state.compareMode);
     updateUI();
 }
 
@@ -106,6 +135,16 @@ function bindEvents() {
     els.dropzone.addEventListener('click', function () {
         els.fileInput.click();
     });
+
+    if (els.heroSelectBtn) {
+        els.heroSelectBtn.addEventListener('click', function () {
+            els.fileInput.click();
+        });
+    }
+
+    if (els.trySampleBtn) {
+        els.trySampleBtn.addEventListener('click', loadSampleImage);
+    }
 
     els.addButton.addEventListener('click', function () {
         els.fileInput.click();
@@ -117,15 +156,59 @@ function bindEvents() {
         addFiles(files);
     });
 
-    els.quality.addEventListener('input', updateQualityLabel);
-    els.format.addEventListener('change', updateFormatHint);
-    els.resize.addEventListener('change', updateResizeFields);
+    els.quality.addEventListener('input', function () {
+        updateQualityUI();
+        updateStaleState();
+    });
+
+    els.presetButtons.forEach(function (button) {
+        button.addEventListener('click', function () {
+            if (els.quality.disabled) return;
+            els.quality.value = button.dataset.quality;
+            updateQualityUI();
+            updateStaleState();
+        });
+    });
+
+    if (els.formatGroup) {
+        els.formatGroup.addEventListener('change', function () {
+            updateFormatUI();
+            updateQualityUI();
+            updateStaleState();
+            syncGroupThumb(els.formatGroup);
+        });
+    }
+
+    if (els.resizeGroup) {
+        els.resizeGroup.addEventListener('change', function () {
+            updateResizeFields();
+            updateStaleState();
+            syncGroupThumb(els.resizeGroup);
+        });
+    }
+
+    els.customWidth.addEventListener('input', updateStaleState);
+    els.customHeight.addEventListener('input', updateStaleState);
 
     els.compressButton.addEventListener('click', startCompression);
     els.cancelButton.addEventListener('click', requestCancel);
     els.clearButton.addEventListener('click', clearAll);
     els.downloadAll.addEventListener('click', downloadAll);
     els.fileList.addEventListener('click', onFileListClick);
+
+    els.compareModeButtons.forEach(function (button) {
+        button.addEventListener('click', function () {
+            setCompareMode(button.dataset.compareMode || 'split');
+        });
+    });
+
+    if (els.compareScrubber) {
+        els.compareScrubber.addEventListener('input', function () {
+            if (els.compareSplitView) {
+                els.compareSplitView.style.setProperty('--split', els.compareScrubber.value + '%');
+            }
+        });
+    }
 
     if (els.previewDialog) {
         els.previewDialog.addEventListener('close', cleanupPreview);
@@ -242,14 +325,161 @@ function setQueueNotice(files) {
     els.queueNotice.hidden = false;
 }
 
-function updateQualityLabel() {
-    els.qualityValue.textContent = els.quality.value + '%';
+function syncGroupThumb(groupEl) {
+    if (!groupEl || !window.PixelShrinkMotion) return;
+    const radios = Array.from(groupEl.querySelectorAll('input[type="radio"]'));
+    const idx = Math.max(0, radios.findIndex(function (radio) {
+        return radio.checked;
+    }));
+    window.PixelShrinkMotion.moveThumb(groupEl, idx);
 }
 
-function updateFormatHint() {
-    const value = els.format.value;
+function loadSampleImage() {
+    if (isBusy()) {
+        setStatus('Wait for the current task to finish before loading a sample.', 'warning');
+        return;
+    }
+
+    const canvas = document.createElement('canvas');
+    canvas.width = 1400;
+    canvas.height = 960;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) {
+        setStatus('Canvas is unavailable in this browser.', 'error');
+        return;
+    }
+
+    // Generate a richly shaded alpine photo locally so real compression shows strong savings.
+    const sky = ctx.createLinearGradient(0, 0, 0, 620);
+    sky.addColorStop(0, '#0f274c');
+    sky.addColorStop(0.52, '#2d62a8');
+    sky.addColorStop(1, '#f49a6b');
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    const sun = ctx.createRadialGradient(980, 290, 20, 980, 290, 260);
+    sun.addColorStop(0, '#fff4cc');
+    sun.addColorStop(0.28, '#ff7d47');
+    sun.addColorStop(1, 'rgba(255, 125, 71, 0)');
+    ctx.fillStyle = sun;
+    ctx.fillRect(680, 0, 600, 620);
+
+    // Subtle film-grain pixel variance so lossless PNG is large while JPEG/WebP compresses dramatically.
+    for (let i = 0; i < 420; i += 1) {
+        const x = (i * 197) % canvas.width;
+        const y = (i * 89) % 520;
+        const w = 18 + (i % 40);
+        const h = 4 + (i % 9);
+        ctx.fillStyle = i % 2 === 0 ? 'rgba(255,255,255,0.035)' : 'rgba(15,23,42,0.035)';
+        ctx.fillRect(x, y, w, h);
+    }
+
+    const drawPeak = function (points, color) {
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.moveTo(points[0][0], points[0][1]);
+        for (let i = 1; i < points.length; i += 1) {
+            ctx.lineTo(points[i][0], points[i][1]);
+        }
+        ctx.closePath();
+        ctx.fill();
+    };
+
+    drawPeak([[0, 960], [280, 440], [560, 690], [880, 320], [1180, 620], [1400, 480], [1400, 960]], '#1d2d46');
+    drawPeak([[880, 320], [990, 450], [875, 435], [770, 470]], '#e8eef7');
+    drawPeak([[280, 440], [360, 520], [278, 510], [210, 535]], '#dbe4f0');
+    drawPeak([[0, 960], [180, 560], [490, 740], [740, 510], [1080, 770], [1400, 600], [1400, 960]], '#131d2f');
+    drawPeak([[0, 960], [0, 760], [390, 670], [790, 810], [1200, 690], [1400, 750], [1400, 960]], '#0b111c');
+
+    const water = ctx.createLinearGradient(0, 810, 0, 960);
+    water.addColorStop(0, '#101827');
+    water.addColorStop(1, '#05080f');
+    ctx.fillStyle = water;
+    ctx.fillRect(0, 810, canvas.width, 150);
+
+    for (let j = 0; j < 26; j += 1) {
+        const y = 824 + j * 5;
+        ctx.fillStyle = 'rgba(255, 162, 110, ' + (0.28 - j * 0.008).toFixed(3) + ')';
+        ctx.fillRect(880 + (j % 3) * 14, y, Math.max(30, 190 - j * 5), 2);
+    }
+
+    canvas.toBlob(function (blob) {
+        if (!blob) {
+            setStatus('Could not generate the sample image.', 'error');
+            return;
+        }
+        const sampleFile = new File([blob], 'sample-alpine-sunset.png', { type: 'image/png' });
+        const fmtWebp = document.querySelector('input[name="format"][value="image/webp"]');
+        if (fmtWebp) {
+            fmtWebp.checked = true;
+            updateFormatUI();
+            updateQualityUI();
+            syncGroupThumb(els.formatGroup);
+        }
+        addFiles([sampleFile]);
+        if (state.items.length && !isBusy()) {
+            startCompression();
+        }
+    }, 'image/png');
+}
+
+function getFormatValue() {
+    const checked = document.querySelector('input[name="format"]:checked');
+    return checked ? checked.value : 'auto';
+}
+
+function getResizeValue() {
+    const checked = document.querySelector('input[name="resize"]:checked');
+    return checked ? checked.value : 'original';
+}
+
+function qualityTierLabel(value) {
+    if (value <= 45) return 'Tiny';
+    if (value <= 68) return 'Smaller';
+    if (value <= 85) return 'Balanced';
+    if (value <= 95) return 'High';
+    return 'Max';
+}
+
+function updateQualityUI() {
+    const lossless = getFormatValue() === 'image/png';
+    const value = Number(els.quality.value);
+    const min = Number(els.quality.min) || 10;
+    const max = Number(els.quality.max) || 100;
+    const pct = Math.max(0, Math.min(100, ((value - min) / (max - min)) * 100));
+
+    if (els.qualityRangeWrap) {
+        els.qualityRangeWrap.style.setProperty('--range-pct', pct.toFixed(2) + '%');
+    }
+
+    if (els.qualityField) {
+        els.qualityField.classList.toggle('is-disabled', lossless);
+    }
+
+    els.quality.disabled = lossless;
+    els.presetButtons.forEach(function (button) {
+        const presetValue = Number(button.dataset.quality);
+        button.disabled = lossless;
+        button.classList.toggle('is-active', !lossless && presetValue === value);
+    });
+
+    if (lossless) {
+        els.qualityValue.textContent = 'Lossless · Ignored';
+        if (els.qualityHint) {
+            els.qualityHint.textContent = 'PNG is lossless, so quality does not apply.';
+        }
+    } else {
+        els.qualityValue.textContent = value + '% · ' + qualityTierLabel(value);
+        if (els.qualityHint) {
+            els.qualityHint.textContent = 'Lower quality makes smaller files. Applies to JPEG and WebP.';
+        }
+    }
+}
+
+function updateFormatUI() {
+    const value = getFormatValue();
     if (value === 'image/png') {
-        els.formatHint.textContent = 'PNG is lossless. The quality setting is ignored, and files can be larger.';
+        els.formatHint.textContent = 'PNG is lossless. Transparency is preserved, and files can be larger.';
     } else if (value === 'image/jpeg') {
         els.formatHint.textContent = 'JPEG is small and widely supported. Transparency is filled with white.';
     } else if (value === 'image/webp') {
@@ -260,7 +490,7 @@ function updateFormatHint() {
 }
 
 function updateResizeFields() {
-    const isCustom = els.resize.value === 'custom';
+    const isCustom = getResizeValue() === 'custom';
     els.customSize.hidden = !isCustom;
 }
 
@@ -272,11 +502,48 @@ function readSettings() {
 
     return {
         quality: Number(els.quality.value),
-        format: els.format.value,
-        resize: els.resize.value,
+        format: getFormatValue(),
+        resize: getResizeValue(),
         customWidth: dimension(els.customWidth.value),
         customHeight: dimension(els.customHeight.value)
     };
+}
+
+function settingsKey(settings) {
+    return JSON.stringify([
+        settings.quality,
+        settings.format,
+        settings.resize,
+        settings.customWidth || null,
+        settings.customHeight || null
+    ]);
+}
+
+function hasCompletedItems() {
+    return state.items.some(function (item) {
+        return item.status === 'done' && item.result;
+    });
+}
+
+function isSettingsStale() {
+    return Boolean(
+        !state.compressing &&
+        state.lastSettingsKey &&
+        hasCompletedItems() &&
+        settingsKey(readSettings()) !== state.lastSettingsKey
+    );
+}
+
+function updateStaleState() {
+    const stale = isSettingsStale();
+    if (els.staleNote) {
+        els.staleNote.hidden = !stale;
+    }
+    if (!state.compressing && els.compressButtonLabel) {
+        const count = state.items.length;
+        const verb = stale ? 'Re-compress ' : 'Compress ';
+        els.compressButtonLabel.textContent = verb + count + ' image' + (count === 1 ? '' : 's');
+    }
 }
 
 function addFiles(files) {
@@ -358,6 +625,9 @@ function addFiles(files) {
     setQueueNotice(skipped);
 
     if (wasEmpty) {
+        if (window.PixelShrinkMotion) {
+            window.PixelShrinkMotion.enterWorkspace(els.workspace);
+        }
         window.requestAnimationFrame(function () {
             els.workspace.scrollIntoView({ block: 'start' });
         });
@@ -384,8 +654,10 @@ function createRow(item) {
     const error = fragment.querySelector('.file-error');
     const original = fragment.querySelector('.file-original');
     const result = fragment.querySelector('.file-result');
+    const meter = fragment.querySelector('.file-meter');
+    const meterFill = fragment.querySelector('.file-meter-fill');
     const saving = fragment.querySelector('.file-saving');
-    const preview = fragment.querySelector('[data-action="preview"]');
+    const preview = fragment.querySelector('[data-action="preview"].icon-btn');
     const download = fragment.querySelector('[data-action="download"]');
     const remove = fragment.querySelector('[data-action="remove"]');
 
@@ -426,8 +698,12 @@ function createRow(item) {
     remove.disabled = isBusy();
 
     els.fileList.append(fragment);
+    if (window.PixelShrinkMotion) {
+        window.PixelShrinkMotion.enterRow(row);
+    }
     state.rows.set(item.id, {
         row: row,
+        thumb: thumb,
         image: image,
         name: name,
         status: status,
@@ -437,6 +713,8 @@ function createRow(item) {
         error: error,
         original: original,
         result: result,
+        meter: meter,
+        meterFill: meterFill,
         saving: saving,
         preview: preview,
         download: download,
@@ -449,7 +727,12 @@ function createRow(item) {
 function formatItemMeta(item) {
     const parts = [];
     if (item.result) {
-        parts.push(item.result.width + ' × ' + item.result.height);
+        if (item.result.sourceWidth && item.result.sourceHeight &&
+            (item.result.sourceWidth !== item.result.width || item.result.sourceHeight !== item.result.height)) {
+            parts.push(item.result.sourceWidth + ' × ' + item.result.sourceHeight + ' → ' + item.result.width + ' × ' + item.result.height);
+        } else {
+            parts.push(item.result.width + ' × ' + item.result.height);
+        }
     }
     parts.push(formatLabel(item.result ? item.result.type : item.sourceType));
     if (item.result && item.result.keptOriginal) {
@@ -494,19 +777,38 @@ function updateRow(item) {
     if (item.result) {
         const percent = percentSmaller(item.file.size, item.result.size);
         if (percent > 0) {
-            savingText = percent + '% smaller';
+            savingText = '-' + percent + '% · smaller';
             savingClass += ' is-smaller';
         } else if (percent < 0) {
-            savingText = Math.abs(percent) + '% larger';
+            savingText = '+' + Math.abs(percent) + '% · larger';
             savingClass += ' is-larger';
         } else {
             savingText = 'Same size';
         }
+        if (refs.meter && refs.meterFill) {
+            refs.meter.hidden = false;
+            refs.meter.classList.toggle('is-larger', percent < 0);
+            const barPct = percent > 0 ? Math.min(100, Math.max(4, percent)) : (percent < 0 ? 100 : 0);
+            refs.meterFill.style.setProperty('--meter-pct', barPct + '%');
+        }
+    } else if (refs.meter) {
+        refs.meter.hidden = true;
     }
 
+    const canPreview = Boolean(item.result) && !busy;
     refs.saving.textContent = savingText;
     refs.saving.className = savingClass;
-    refs.preview.disabled = !item.result || busy;
+    refs.preview.disabled = !canPreview;
+    if (refs.thumb) {
+        refs.thumb.disabled = !canPreview;
+        refs.thumb.dataset.clickable = String(canPreview);
+        refs.thumb.setAttribute('aria-label', 'Preview ' + item.name);
+        if (canPreview) {
+            refs.thumb.title = 'Compare ' + item.name;
+        } else {
+            refs.thumb.removeAttribute('title');
+        }
+    }
     refs.download.disabled = !item.result || busy;
     refs.remove.disabled = busy;
     refs.row.dataset.status = item.status;
@@ -536,15 +838,17 @@ function updateUI() {
     els.fileInput.disabled = busy;
     els.clearButton.disabled = !hasItems || busy;
     els.compressButton.disabled = !hasItems || busy;
-    els.compressButtonLabel.textContent = state.compressing
-        ? 'Compressing…'
-        : 'Compress ' + count + ' image' + (count === 1 ? '' : 's');
     els.compressButton.setAttribute('aria-busy', String(state.compressing));
 
     els.cancelButton.hidden = !state.compressing;
     els.cancelButton.disabled = state.cancelRequested;
     els.cancelButtonLabel.textContent = state.cancelRequested ? 'Cancelling…' : 'Cancel';
     els.settingsFieldset.disabled = state.compressing;
+    updateQualityUI();
+    updateStaleState();
+    if (state.compressing) {
+        els.compressButtonLabel.textContent = 'Compressing…';
+    }
     els.progressRegion.hidden = !state.compressing;
     els.fileList.setAttribute('aria-busy', String(busy));
 
@@ -615,8 +919,25 @@ function updateSummary() {
     if (failed) labelParts.push(failed + ' failed');
     if (waiting) labelParts.push(waiting + ' waiting');
 
+    const savedBytes = original - compressed;
+    const savedDetail = savedBytes > 0
+        ? ' · ' + formatBytes(savedBytes) + ' saved (' + saving + ')'
+        : ' · ' + saving;
+
+    if (els.summaryPct) {
+        if (window.PixelShrinkMotion) {
+            window.PixelShrinkMotion.countPercent(els.summaryPct, percent);
+            window.PixelShrinkMotion.pulseSummary(els.summary);
+        } else {
+            els.summaryPct.textContent = (percent > 0 ? '-' + percent : percent < 0 ? '+' + Math.abs(percent) : '0') + '%';
+        }
+    }
     els.summaryText.textContent = labelParts.join(' · ');
-    els.summarySub.textContent = formatBytes(original) + ' → ' + formatBytes(compressed) + ' · ' + saving;
+    els.summarySub.textContent = formatBytes(original) + ' → ' + formatBytes(compressed) + savedDetail;
+    if (els.summaryMeterFill) {
+        const meterPct = percent > 0 ? Math.min(100, Math.max(4, percent)) : (percent < 0 ? 100 : 0);
+        els.summaryMeterFill.style.setProperty('--meter-pct', meterPct + '%');
+    }
     els.summary.hidden = false;
     els.downloadAll.disabled = isBusy() || doneItems.length === 0;
 }
@@ -644,12 +965,13 @@ async function startCompression() {
 
     state.compressing = true;
     state.cancelRequested = false;
+    state.lastSettingsKey = settingsKey(settings);
 
     els.progress.max = total;
     els.progress.value = 0;
     els.progressLabel.textContent = 'Preparing…';
     els.progressLabel.removeAttribute('title');
-    els.progressCount.textContent = '0 / ' + total;
+    els.progressCount.textContent = '0% · 0 / ' + total;
 
     updateUI();
     setStatus('Compressing ' + total + ' image' + (total === 1 ? '' : 's') + ' on your device…', 'info');
@@ -672,7 +994,7 @@ async function startCompression() {
             updateRow(item);
             els.progressLabel.textContent = 'Compressing ' + item.name;
             els.progressLabel.title = item.name;
-            els.progressCount.textContent = index + ' / ' + total;
+            els.progressCount.textContent = Math.round((index / total) * 100) + '% · ' + index + ' / ' + total;
 
             await nextFrame();
 
@@ -689,7 +1011,7 @@ async function startCompression() {
 
             updateRow(item);
             els.progress.value = index + 1;
-            els.progressCount.textContent = (index + 1) + ' / ' + total;
+            els.progressCount.textContent = Math.round(((index + 1) / total) * 100) + '% · ' + (index + 1) + ' / ' + total;
             await nextFrame();
         }
     } catch (error) {
@@ -761,6 +1083,8 @@ async function compressFile(file, settings) {
             return {
                 blob: file,
                 size: file.size,
+                sourceWidth: decoded.width,
+                sourceHeight: decoded.height,
                 width: target.width,
                 height: target.height,
                 type: normalizeMime(sourceType),
@@ -773,6 +1097,8 @@ async function compressFile(file, settings) {
         return {
             blob: blob,
             size: blob.size,
+            sourceWidth: decoded.width,
+            sourceHeight: decoded.height,
             width: target.width,
             height: target.height,
             type: actualType,
@@ -974,7 +1300,7 @@ function onFileListClick(event) {
     }
 }
 
-function removeItem(id) {
+async function removeItem(id) {
     if (isBusy()) return;
 
     const index = state.items.findIndex(function (item) {
@@ -983,14 +1309,20 @@ function removeItem(id) {
     if (index === -1) return;
 
     const item = state.items[index];
+    if (item.removing) return;
+    item.removing = true;
 
     if (state.preview && state.preview.item.id === id && els.previewDialog && els.previewDialog.open) {
         els.previewDialog.close();
     }
 
+    const refs = state.rows.get(item.id);
+    if (refs && window.PixelShrinkMotion) {
+        await window.PixelShrinkMotion.exitRow(refs.row);
+    }
+
     URL.revokeObjectURL(item.thumbUrl);
 
-    const refs = state.rows.get(item.id);
     if (refs) {
         refs.row.remove();
     }
@@ -1022,6 +1354,7 @@ function clearAll() {
 
     state.items = [];
     state.rows.clear();
+    state.lastSettingsKey = null;
     els.fileList.replaceChildren();
     els.fileInput.value = '';
     setQueueNotice(null);
@@ -1029,6 +1362,21 @@ function clearAll() {
     updateUI();
     setStatus('All images cleared.', 'info');
     els.dropzone.focus();
+}
+
+function setCompareMode(mode) {
+    const valid = mode === 'side' || mode === 'single' ? mode : 'split';
+    state.compareMode = valid;
+    const order = ['split', 'side', 'single'];
+    els.compareModeButtons.forEach(function (button) {
+        button.setAttribute('aria-pressed', String(button.dataset.compareMode === valid));
+    });
+    if (els.compareModes && window.PixelShrinkMotion) {
+        window.PixelShrinkMotion.moveThumb(els.compareModes, Math.max(0, order.indexOf(valid)));
+    }
+    if (els.compareSplitView) els.compareSplitView.hidden = valid !== 'split';
+    if (els.compareSideView) els.compareSideView.hidden = valid !== 'side';
+    if (els.compareSingleView) els.compareSingleView.hidden = valid !== 'single';
 }
 
 function openPreview(item) {
@@ -1041,12 +1389,13 @@ function openPreview(item) {
     const result = item.result;
     const percent = percentSmaller(item.file.size, result.size);
     const saving = percent > 0
-        ? percent + '% smaller'
+        ? '-' + percent + '% (' + formatBytes(item.file.size - result.size) + ')'
         : percent < 0
-            ? Math.abs(percent) + '% larger'
-            : 'same size';
+            ? '+' + Math.abs(percent) + '%'
+            : 'Same size';
 
     const url = URL.createObjectURL(result.blob);
+    const originalUrl = item.thumbUrl || url;
 
     if (typeof els.previewDialog.showModal !== 'function') {
         openInNewTab(url);
@@ -1056,9 +1405,43 @@ function openPreview(item) {
     els.previewTitle.textContent = item.name;
     els.previewImage.alt = item.name;
     els.previewImage.src = url;
-    els.previewMeta.textContent = formatBytes(result.size) + ' · ' +
-        result.width + ' × ' + result.height + ' · ' +
-        formatLabel(result.type) + ' · ' + saving;
+    if (els.previewOriginalSplit) {
+        els.previewOriginalSplit.alt = 'Original ' + item.name;
+        els.previewOriginalSplit.src = originalUrl;
+    }
+    if (els.previewResultSplit) {
+        els.previewResultSplit.alt = 'Compressed ' + item.name;
+        els.previewResultSplit.src = url;
+    }
+    if (els.previewOriginalSide) {
+        els.previewOriginalSide.alt = 'Original ' + item.name;
+        els.previewOriginalSide.src = originalUrl;
+    }
+    if (els.previewResultSide) {
+        els.previewResultSide.alt = 'Compressed ' + item.name;
+        els.previewResultSide.src = url;
+    }
+    if (els.sideOriginalSize) {
+        els.sideOriginalSize.textContent = formatBytes(item.file.size);
+    }
+    if (els.sideResultSize) {
+        els.sideResultSize.textContent = formatBytes(result.size);
+    }
+    if (els.compareScrubber) {
+        els.compareScrubber.value = '50';
+    }
+    if (els.compareSplitView) {
+        els.compareSplitView.style.setProperty('--split', '50%');
+    }
+    setCompareMode(state.compareMode);
+
+    if (els.previewStatOriginal) els.previewStatOriginal.textContent = formatBytes(item.file.size);
+    if (els.previewStatCompressed) els.previewStatCompressed.textContent = formatBytes(result.size);
+    if (els.previewStatSaved) els.previewStatSaved.textContent = saving;
+    if (els.previewStatDims) els.previewStatDims.textContent = result.width + ' × ' + result.height;
+
+    els.previewMeta.textContent = 'Output format: ' + formatLabel(result.type) +
+        (result.keptOriginal ? ' · original kept' : '');
 
     const notes = [];
     if (result.keptOriginal) {
@@ -1080,6 +1463,9 @@ function openPreview(item) {
 
     state.preview = { item: item, url: url };
     els.previewDialog.showModal();
+    if (window.PixelShrinkMotion) {
+        window.PixelShrinkMotion.enterDialog(els.previewDialog);
+    }
 }
 
 function cleanupPreview() {
@@ -1088,12 +1474,26 @@ function cleanupPreview() {
         state.preview = null;
     }
     if (!els) return;
-    if (els.previewImage) {
-        els.previewImage.removeAttribute('src');
-        els.previewImage.alt = '';
-    }
+    [
+        els.previewImage,
+        els.previewOriginalSplit,
+        els.previewResultSplit,
+        els.previewOriginalSide,
+        els.previewResultSide
+    ].forEach(function (img) {
+        if (img) {
+            img.removeAttribute('src');
+            img.alt = '';
+        }
+    });
     if (els.previewTitle) els.previewTitle.textContent = 'Preview';
     if (els.previewMeta) els.previewMeta.textContent = '';
+    if (els.previewStatOriginal) els.previewStatOriginal.textContent = '';
+    if (els.previewStatCompressed) els.previewStatCompressed.textContent = '';
+    if (els.previewStatSaved) els.previewStatSaved.textContent = '';
+    if (els.previewStatDims) els.previewStatDims.textContent = '';
+    if (els.sideOriginalSize) els.sideOriginalSize.textContent = '';
+    if (els.sideResultSize) els.sideResultSize.textContent = '';
     if (els.previewNote) {
         els.previewNote.textContent = '';
         els.previewNote.hidden = true;
@@ -1119,6 +1519,13 @@ function handleDragEnter(event) {
     event.preventDefault();
     state.dragDepth += 1;
     els.dropzone.classList.add('is-dragover');
+    if (els.dragOverlay && !isBusy()) {
+        const wasHidden = els.dragOverlay.hidden;
+        els.dragOverlay.hidden = false;
+        if (wasHidden && window.PixelShrinkMotion) {
+            window.PixelShrinkMotion.enterOverlay(els.dragOverlay);
+        }
+    }
 }
 
 function handleDragOver(event) {
@@ -1128,6 +1535,13 @@ function handleDragOver(event) {
         event.dataTransfer.dropEffect = 'copy';
     }
     els.dropzone.classList.add('is-dragover');
+    if (els.dragOverlay && !isBusy()) {
+        const wasHidden = els.dragOverlay.hidden;
+        els.dragOverlay.hidden = false;
+        if (wasHidden && window.PixelShrinkMotion) {
+            window.PixelShrinkMotion.enterOverlay(els.dragOverlay);
+        }
+    }
 }
 
 function handleDragLeave() {
@@ -1135,6 +1549,7 @@ function handleDragLeave() {
     state.dragDepth = Math.max(0, state.dragDepth - 1);
     if (!state.dragDepth) {
         els.dropzone.classList.remove('is-dragover');
+        if (els.dragOverlay) els.dragOverlay.hidden = true;
     }
 }
 
@@ -1145,6 +1560,7 @@ function handleDrop(event) {
 
     state.dragDepth = 0;
     els.dropzone.classList.remove('is-dragover');
+    if (els.dragOverlay) els.dragOverlay.hidden = true;
 
     if (!files.length) return;
     event.preventDefault();

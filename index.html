@@ -15,6 +15,8 @@
     <link rel="canonical" href="https://compress-image.uk/">
     <link rel="alternate" hreflang="en-GB" href="https://compress-image.uk/">
     <link rel="alternate" hreflang="x-default" href="https://compress-image.uk/">
+    <link rel="alternate" type="text/plain" href="./llms.txt" title="LLM summary">
+    <link rel="alternate" type="text/plain" href="./llms-full.txt" title="Full LLM reference">
 
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="PixelShrink">
@@ -27,23 +29,25 @@
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="PixelShrink: compress images without uploading them.">
+    <meta property="og:image:alt" content="PixelShrink: shrink pixels with zero uploads and live split compare.">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Free Image Compressor | PixelShrink">
-    <meta name="twitter:description" content="Compress images locally with no uploads, accounts or file limits.">
+    <meta name="twitter:domain" content="compress-image.uk">
+    <meta name="twitter:url" content="https://compress-image.uk/">
+    <meta name="twitter:title" content="Shrink Pixels. Zero Uploads. | PixelShrink">
+    <meta name="twitter:description" content="Free local image compressor for JPEG, PNG, WebP and GIF. Batch ZIP export, live split compare, offline PWA. No uploads or file limits.">
     <meta name="twitter:image" content="https://compress-image.uk/og-image.png">
-    <meta name="twitter:image:alt" content="PixelShrink: compress images without uploading them.">
+    <meta name="twitter:image:alt" content="PixelShrink: shrink pixels with zero uploads and live split compare.">
 
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f6f2">
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101211">
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2f0eb">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0a0c">
 
-    <script src="./secure.js?v=20261106"></script>
+    <script src="./secure.js?v=20261228"></script>
     <link rel="icon" href="./favicon.ico" sizes="any">
     <link rel="icon" href="./favicon.svg" type="image/svg+xml">
     <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
     <link rel="apple-touch-icon" href="./apple-touch-icon.png">
     <link rel="manifest" href="./manifest.json">
-    <link rel="stylesheet" href="./styles.css?v=20261106">
+    <link rel="stylesheet" href="./styles.css?v=20261228">
 
     <script type="application/ld+json">
     {
@@ -64,7 +68,12 @@
                 },
                 "sameAs": [
                     "https://github.com/sandeshwar/image-compressor"
-                ]
+                ],
+                "contactPoint": {
+                    "@type": "ContactPoint",
+                    "contactType": "technical support",
+                    "url": "https://github.com/sandeshwar/image-compressor/issues"
+                }
             },
             {
                 "@type": "WebSite",
@@ -103,7 +112,7 @@
                 "publisher": {
                     "@id": "https://compress-image.uk/#organization"
                 },
-                "dateModified": "2026-11-01",
+                "dateModified": "2026-12-22",
                 "inLanguage": "en-GB",
                 "speakable": {
                     "@type": "SpeakableSpecification",
@@ -118,7 +127,8 @@
                 "name": "PixelShrink",
                 "alternateName": [
                     "PixelShrink Image Compressor",
-                    "Pixel Shrink"
+                    "Pixel Shrink",
+                    "compress-image.uk"
                 ],
                 "url": "https://compress-image.uk/",
                 "description": "A free, local-first image compressor for JPEG, PNG, WebP and GIF files. Images are processed in the browser and never uploaded.",
@@ -129,11 +139,15 @@
                 "isAccessibleForFree": true,
                 "inLanguage": "en-GB",
                 "license": "https://opensource.org/licenses/MIT",
-                "softwareVersion": "2.0.0",
-                "dateModified": "2026-11-01",
+                "softwareVersion": "2.1.0",
+                "dateModified": "2026-12-22",
                 "image": {
                     "@id": "https://compress-image.uk/#primaryimage"
                 },
+                "screenshot": {
+                    "@id": "https://compress-image.uk/#primaryimage"
+                },
+                "softwareHelp": "https://compress-image.uk/guide.html",
                 "publisher": {
                     "@id": "https://compress-image.uk/#organization"
                 },
@@ -147,15 +161,18 @@
                     "https://github.com/sandeshwar/image-compressor"
                 ],
                 "featureList": [
-                    "On-device image compression",
-                    "No uploads, accounts, analytics, or ads",
+                    "On-device image compression with zero uploads",
+                    "No accounts, analytics, ads, cookies, or localStorage",
                     "JPEG, PNG, WebP, and GIF input",
-                    "JPEG, PNG, and WebP output",
-                    "Batch processing and ZIP export",
-                    "Preview, per-file progress, and cancellation",
-                    "No artificial file-count or file-size limits",
+                    "JPEG, PNG, and WebP output with automatic lossless PNG handling",
+                    "Quality presets (Low 60%, Balanced 80%, High 92%) and resize controls",
+                    "Split and side-by-side before/after comparison preview",
+                    "Smart keep-original guard when re-encoding would be larger",
+                    "Batch processing and client-side ZIP export",
+                    "One-click sample image demo",
+                    "No artificial file-count or file-size limits (16,384 px / 64 MP canvas cap)",
                     "Offline use after the first visit",
-                    "Free and open source"
+                    "Free and open source (MIT license)"
                 ],
                 "offers": {
                     "@type": "Offer",
@@ -201,100 +218,28 @@
                         "url": "https://compress-image.uk/#image-compressor"
                     }
                 ]
-            },
-            {
-                "@type": "FAQPage",
-                "@id": "https://compress-image.uk/#faq",
-                "isPartOf": {
-                    "@id": "https://compress-image.uk/#webpage"
-                },
-                "mainEntity": [
-                    {
-                        "@type": "Question",
-                        "name": "Are my images uploaded?",
-                        "acceptedAnswer": {
-                            "@type": "Answer",
-                            "text": "No. PixelShrink reads files with the File API, draws them to a local canvas, and saves the result in memory. There is no upload endpoint, no account, and no third-party script. The page's Content Security Policy also blocks outbound connections."
-                        }
-                    },
-                    {
-                        "@type": "Question",
-                        "name": "Is there a file limit?",
-                        "acceptedAnswer": {
-                            "@type": "Answer",
-                            "text": "No file-count limit and no artificial file-size limit. The only constraints are your device's memory and the browser's canvas limits. Very large images are scaled down automatically when a canvas would be too big; the result's dimensions are shown in the queue."
-                        }
-                    },
-                    {
-                        "@type": "Question",
-                        "name": "What happens to GIFs and transparent images?",
-                        "acceptedAnswer": {
-                            "@type": "Answer",
-                            "text": "GIF input uses the first frame and is saved as PNG by default. Transparency is preserved for PNG, WebP, and GIF input. If you choose JPEG, transparent areas are filled with white because JPEG does not support transparency."
-                        }
-                    },
-                    {
-                        "@type": "Question",
-                        "name": "What if the compressed file is larger?",
-                        "acceptedAnswer": {
-                            "@type": "Answer",
-                            "text": "PixelShrink compares the encoded result with the original. If no resize or format change was requested and the result would be larger, it keeps the original bytes instead of making the file worse. That row is marked “original kept”."
-                        }
-                    },
-                    {
-                        "@type": "Question",
-                        "name": "Does compressing an image reduce quality?",
-                        "acceptedAnswer": {
-                            "@type": "Answer",
-                            "text": "Lossy formats such as JPEG and WebP can discard detail as the quality setting drops. PNG output is lossless, so the quality slider does not apply. Compare the result at its intended display size before deleting the original; the guide explains the trade-offs."
-                        }
-                    },
-                    {
-                        "@type": "Question",
-                        "name": "Which format should I choose?",
-                        "acceptedAnswer": {
-                            "@type": "Answer",
-                            "text": "Use JPEG for photographs when transparency is not needed, PNG for screenshots or graphics that need lossless output, and WebP when you want a smaller modern file with optional transparency. GIF input becomes a still PNG. The format guide above and the full guide explain the details."
-                        }
-                    },
-                    {
-                        "@type": "Question",
-                        "name": "Does it work offline?",
-                        "acceptedAnswer": {
-                            "@type": "Answer",
-                            "text": "Yes, after the first visit. A service worker caches the app itself, so compression can run without a network. The service worker only stores this site's files; it never caches or transmits your images."
-                        }
-                    },
-                    {
-                        "@type": "Question",
-                        "name": "Do I need an account or an install?",
-                        "acceptedAnswer": {
-                            "@type": "Answer",
-                            "text": "No. PixelShrink runs in a modern browser with no account, sign-up, or installation. It works on desktop and mobile, and you can add images with drag and drop, the file picker, or paste."
-                        }
-                    },
-                    {
-                        "@type": "Question",
-                        "name": "Is it really free?",
-                        "acceptedAnswer": {
-                            "@type": "Answer",
-                            "text": "Yes. No ads, no accounts, no tracking, and no paid tier. The code is MIT licensed and the source is on GitHub. If you find a bug, open an issue."
-                        }
-                    }
-                ]
             }
         ]
     }
     </script>
 
-    <script src="./register-sw.js?v=20261106" defer></script>
-    <script type="module" src="./script.js?v=20261106"></script>
+    <script src="./vendor/motion.js?v=20261228" defer></script>
+    <script src="./register-sw.js?v=20261228" defer></script>
+    <script src="./theme.js?v=20261228" defer></script>
+    <script src="./motion-ui.js?v=20261228" defer></script>
+    <script type="module" src="./script.js?v=20261228"></script>
 </head>
 <body>
+    <div id="scroll-rail" class="scroll-rail" aria-hidden="true"></div>
     <svg class="svg-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
-        <symbol id="icon-mark" viewBox="0 0 32 32">
-            <rect width="32" height="32" rx="7" fill="currentColor"></rect>
-            <path d="M8 16h6M11 13l3 3-3 3M24 16h-6M21 13l-3 3 3 3" fill="none" stroke="var(--accent-ink)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+        <symbol id="icon-mark" viewBox="0 0 64 64">
+            <rect x="1" y="1" width="62" height="62" rx="14" fill="var(--mark-bg)" stroke="var(--mark-stroke)" stroke-width="2"></rect>
+            <rect x="11" y="12" width="42" height="40" rx="7.5" fill="var(--mark-secondary)"></rect>
+            <path d="M53.5 11.5 42.5 22.5M42.5 16v6.5H49" fill="none" stroke="var(--mark-bg)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"></path>
+            <rect x="8" y="23" width="34" height="32" rx="7.5" fill="var(--mark-bg)"></rect>
+            <rect x="11" y="26" width="28" height="26" rx="5" fill="var(--mark-fg)"></rect>
+            <circle cx="19.5" cy="34" r="2.6" fill="var(--mark-bg)"></circle>
+            <path d="M15 47.5 22.5 38.8l4.4 4.6 3.3-3.6L35 47.5Z" fill="var(--mark-bg)"></path>
         </symbol>
         <symbol id="icon-upload" viewBox="0 0 24 24">
             <path d="M12 16V4M8 8l4-4 4 4M5 16v3a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3"></path>
@@ -368,121 +313,254 @@
         <symbol id="icon-arrow-right" viewBox="0 0 24 24">
             <path d="M5 12h14M13 6l6 6-6 6"></path>
         </symbol>
+        <symbol id="icon-sun" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </symbol>
+        <symbol id="icon-moon" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"></path>
+        </symbol>
+        <symbol id="icon-compare" viewBox="0 0 24 24">
+            <path d="M9 8l-4 4 4 4M15 8l4 4-4 4"></path>
+        </symbol>
+        <symbol id="icon-sparkles" viewBox="0 0 24 24">
+            <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"></path>
+        </symbol>
     </svg>
 
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header">
-        <div class="wrap header-inner">
+        <div class="header-inner">
             <a class="brand" href="./" aria-label="PixelShrink home">
                 <svg class="brand-mark" aria-hidden="true" focusable="false"><use href="#icon-mark"></use></svg>
                 <span>PixelShrink</span>
             </a>
-            <nav class="site-nav" aria-label="Primary">
-                <a href="#how-it-works">How it works</a>
-                <a href="./guide.html">Guide</a>
-                <a href="./privacy.html">Privacy</a>
-            </nav>
+            <div class="header-right">
+                <span class="live-pill" aria-hidden="true"><span class="live-dot"></span>Local</span>
+                <nav class="site-nav" aria-label="Primary">
+                    <a class="nav-secondary" href="#how-it-works">Pipeline</a>
+                    <a class="nav-secondary" href="./formats.html">Formats</a>
+                    <a class="nav-secondary" href="./compare.html">Compare</a>
+                    <a href="./guide.html">Guide</a>
+                    <a class="nav-secondary" href="./faq.html">FAQ</a>
+                    <a href="./privacy.html">Privacy</a>
+                </nav>
+                <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch theme for this visit" title="Switch theme for this visit" aria-pressed="false">
+                    <svg class="icon theme-icon-moon" aria-hidden="true" focusable="false"><use href="#icon-moon"></use></svg>
+                    <svg class="icon theme-icon-sun" aria-hidden="true" focusable="false"><use href="#icon-sun"></use></svg>
+                </button>
+            </div>
         </div>
     </header>
 
     <main id="main">
-        <section class="hero wrap" aria-labelledby="hero-title">
-            <p class="eyebrow">
-                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-lock"></use></svg>
-                Private by design
-            </p>
-            <h1 id="hero-title">Compress images without uploading them.</h1>
-            <p class="lede" id="quick-answer">PixelShrink is a free online image compressor that runs entirely in your browser. Compress JPEG, PNG, WebP and GIF files without uploading them. No accounts, no tracking, no file limits.</p>
-            <ul class="trust-list" aria-label="Privacy and product promises">
-                <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-lock"></use></svg> On-device processing</li>
-                <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-shield"></use></svg> No tracking</li>
-                <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-expand"></use></svg> Unlimited</li>
-                <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-check"></use></svg> Free forever</li>
-            </ul>
+        <section class="hero-shell" aria-labelledby="hero-title">
+            <div class="wrap hero-grid">
+                <div class="hero-copy">
+                    <p class="eyebrow">
+                        <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-lock"></use></svg>
+                        Local-first image studio
+                    </p>
+                    <h1 id="hero-title" class="hero-title">
+                        <span class="hero-line"><span class="hero-word">Shrink</span> <span class="hero-word">pixels.</span></span>
+                        <span class="hero-line hero-line-accent"><span class="hero-word">Zero</span> <span class="hero-word">uploads.</span></span>
+                    </h1>
+                    <p class="lede" id="quick-answer">PixelShrink is a free online image compressor that runs entirely in your browser. Compress JPEG, PNG, WebP and GIF files without uploading them. No accounts, no tracking, no file limits.</p>
+                    <div class="hero-actions">
+                        <button type="button" id="hero-select-btn" class="btn btn-primary">
+                            <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-upload"></use></svg>
+                            Select images
+                        </button>
+                        <button type="button" id="try-sample-btn" class="btn btn-secondary">
+                            <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-sparkles"></use></svg>
+                            Try sample image
+                        </button>
+                    </div>
+                    <div class="hero-formats" aria-label="Supported formats">
+                        <span class="format-chip">JPEG</span>
+                        <span class="format-chip">PNG</span>
+                        <span class="format-chip">WebP</span>
+                        <span class="format-chip">GIF</span>
+                        <span class="kbd-chip">Paste ⌘V / Ctrl+V</span>
+                    </div>
+                    <ul class="telemetry-strip" aria-label="Privacy and product facts">
+                        <li><strong>0 B</strong><span>Uploaded</span></li>
+                        <li><strong>No cap</strong><span>File limit</span></li>
+                        <li><strong>Offline</strong><span>After load</span></li>
+                        <li><strong>MIT</strong><span>Open source</span></li>
+                    </ul>
+                </div>
+
+                <div class="hero-stage">
+                    <button type="button" id="dropzone" class="dropzone" aria-describedby="formats-note">
+                        <span id="specimen" class="specimen" aria-hidden="true">
+                            <span class="specimen-layer specimen-compressed">
+                                <svg viewBox="0 0 480 360" preserveAspectRatio="xMidYMid slice">
+                                    <rect width="480" height="360" fill="#182232"/>
+                                    <rect y="0" width="480" height="220" fill="#233754"/>
+                                    <rect y="110" width="480" height="110" fill="#3a5275"/>
+                                    <circle cx="352" cy="96" r="46" fill="#ff9466"/>
+                                    <circle cx="352" cy="96" r="32" fill="#ffd29d"/>
+                                    <polygon points="0,360 112,188 228,288 336,154 480,292 480,360" fill="#111824"/>
+                                    <polygon points="88,360 220,214 352,360" fill="#1d283a"/>
+                                    <polygon points="290,360 400,210 480,308 480,360" fill="#0d131d"/>
+                                    <rect y="316" width="480" height="44" fill="#090d14"/>
+                                </svg>
+                            </span>
+                            <span class="specimen-layer specimen-original">
+                                <svg viewBox="0 0 480 360" preserveAspectRatio="xMidYMid slice">
+                                    <rect width="480" height="360" fill="#1f3b68"/>
+                                    <rect y="0" width="480" height="190" fill="#2d5a9e"/>
+                                    <rect y="130" width="480" height="90" fill="#4f7fc4"/>
+                                    <circle cx="352" cy="96" r="48" fill="#ff642e"/>
+                                    <circle cx="352" cy="96" r="34" fill="#ffe17d"/>
+                                    <polygon points="0,360 112,188 228,288 336,154 480,292 480,360" fill="#0f172a"/>
+                                    <polygon points="112,188 148,220 112,216 84,232" fill="#f5f4f0"/>
+                                    <polygon points="336,154 374,191 334,186 300,200" fill="#f5f4f0"/>
+                                    <polygon points="88,360 220,214 352,360" fill="#1e293b"/>
+                                    <polygon points="220,214 252,250 222,246 190,256" fill="#cbd5e1"/>
+                                    <polygon points="290,360 400,210 480,308 480,360" fill="#0c1220"/>
+                                    <rect y="316" width="480" height="44" fill="#070a12"/>
+                                    <g fill="#f5f4f0" opacity="0.22">
+                                        <rect x="34" y="64" width="66" height="4" rx="2"/>
+                                        <rect x="46" y="76" width="42" height="4" rx="2"/>
+                                    </g>
+                                </svg>
+                            </span>
+                            <span class="specimen-line">
+                                <span class="specimen-knob">
+                                    <svg class="icon" focusable="false"><use href="#icon-compare"></use></svg>
+                                </span>
+                            </span>
+                            <span class="specimen-badge specimen-badge-left">RAW · 4.8 MB</span>
+                            <span class="specimen-badge specimen-badge-right">OPT · 1.1 MB</span>
+                            <span id="specimen-savings" class="specimen-savings">-77% smaller</span>
+                        </span>
+                        <span class="dropzone-dock">
+                            <span class="dropzone-icon" aria-hidden="true">
+                                <svg class="icon" focusable="false"><use href="#icon-upload"></use></svg>
+                            </span>
+                            <span class="dropzone-copy">
+                                <span id="dropzone-title" class="dropzone-title">Drop images here or click to browse</span>
+                                <span id="formats-note" class="dropzone-note">JPEG, PNG, WebP, and GIF (first frame). Runs locally.</span>
+                            </span>
+                            <svg class="icon dropzone-arrow" aria-hidden="true" focusable="false"><use href="#icon-arrow-right"></use></svg>
+                        </span>
+                    </button>
+                    <input id="file-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple hidden>
+                    <p class="local-note">
+                        <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-shield"></use></svg>
+                        CSP locked: connect-src 'none'
+                    </p>
+                </div>
+            </div>
         </section>
+
+        <div id="drag-overlay" class="drag-overlay" aria-hidden="true" hidden>
+            <div class="drag-overlay-card">
+                <svg class="icon" focusable="false"><use href="#icon-upload"></use></svg>
+                <strong>Release to load into workbench</strong>
+                <span>JPEG · PNG · WebP · GIF · ZERO UPLOADS</span>
+            </div>
+        </div>
 
         <section id="image-compressor" class="tool wrap" aria-labelledby="tool-heading">
             <h2 id="tool-heading" class="visually-hidden">Image compressor</h2>
-
-            <button type="button" id="dropzone" class="dropzone" aria-describedby="formats-note">
-                <span class="dropzone-icon" aria-hidden="true">
-                    <svg class="icon" focusable="false"><use href="#icon-upload"></use></svg>
-                </span>
-                <span id="dropzone-title" class="dropzone-title">Drop images here</span>
-                <span class="dropzone-sub">or <span class="text-link"><svg class="icon inline-icon" aria-hidden="true" focusable="false"><use href="#icon-folder"></use></svg>browse files</span></span>
-                <span id="formats-note" class="dropzone-note">JPEG, PNG, WebP, and GIF. GIFs use the first frame. You can also paste an image.</span>
-            </button>
-            <input id="file-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple hidden>
-
-            <p class="local-note">
-                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-lock"></use></svg>
-                Everything runs in this tab. Nothing is uploaded.
-            </p>
 
             <noscript>
                 <p class="noscript">PixelShrink needs JavaScript because compression runs in your browser. Your images still never leave your device.</p>
             </noscript>
 
-            <p id="status" class="status" role="status" aria-live="polite" hidden>
-                <svg class="icon status-icon" aria-hidden="true" focusable="false"><use href="#icon-info"></use></svg>
-                <span id="status-text" class="status-text"></span>
-            </p>
+            <div class="status-wrap">
+                <p id="status" class="status" role="status" aria-live="polite" hidden>
+                    <svg class="icon status-icon" aria-hidden="true" focusable="false"><use href="#icon-info"></use></svg>
+                    <span id="status-text" class="status-text"></span>
+                </p>
+            </div>
 
             <div id="workspace" class="workspace" hidden>
                 <aside class="panel settings" aria-labelledby="settings-heading">
                     <div class="panel-head">
-                        <h2 id="settings-heading">
-                            <svg class="icon panel-icon" aria-hidden="true" focusable="false"><use href="#icon-sliders"></use></svg>
-                            Settings
-                        </h2>
-                        <p class="panel-sub">Applied to every image.</p>
+                        <div>
+                            <h2 id="settings-heading">
+                                <svg class="icon panel-icon" aria-hidden="true" focusable="false"><use href="#icon-sliders"></use></svg>
+                                Settings
+                            </h2>
+                            <p class="panel-sub">Applied to every image.</p>
+                        </div>
+                        <span class="rack-tag">RACK 01</span>
                     </div>
 
                     <fieldset id="settings-fieldset" class="settings-fieldset">
                         <legend class="visually-hidden">Compression settings</legend>
 
-                        <div class="field">
+                        <div id="quality-field" class="field">
                             <div class="field-label">
                                 <label for="quality"><svg class="icon label-icon" aria-hidden="true" focusable="false"><use href="#icon-sliders"></use></svg>Quality</label>
-                                <output id="quality-value" for="quality">80%</output>
+                                <output id="quality-value" class="quality-badge" for="quality">80% · Balanced</output>
                             </div>
-                            <input id="quality" type="range" min="10" max="100" step="1" value="80" aria-describedby="quality-hint">
+                            <div id="quality-range-wrap" class="range-wrap">
+                                <div class="range-track" aria-hidden="true"><div class="range-fill"></div></div>
+                                <input id="quality" class="range-input" type="range" min="10" max="100" step="1" value="80" aria-describedby="quality-hint">
+                            </div>
+                            <div class="preset-row" role="group" aria-label="Quality presets">
+                                <button type="button" class="preset-btn" data-quality="60">Low<span>60%</span></button>
+                                <button type="button" class="preset-btn is-active" data-quality="80">Balanced<span>80%</span></button>
+                                <button type="button" class="preset-btn" data-quality="92">High<span>92%</span></button>
+                            </div>
                             <p id="quality-hint" class="hint">Lower quality makes smaller files. Applies to JPEG and WebP.</p>
                         </div>
 
                         <div class="field">
-                            <label for="format"><svg class="icon label-icon" aria-hidden="true" focusable="false"><use href="#icon-image"></use></svg>Output format</label>
-                            <select id="format" aria-describedby="format-hint">
-                                <option value="auto" selected>Same as source</option>
-                                <option value="image/jpeg">JPEG</option>
-                                <option value="image/png">PNG</option>
-                                <option value="image/webp">WebP</option>
-                            </select>
+                            <fieldset class="segmented-fieldset" aria-describedby="format-hint">
+                                <legend class="field-legend"><svg class="icon label-icon" aria-hidden="true" focusable="false"><use href="#icon-image"></use></svg>Output format</legend>
+                                <div class="segmented" id="format-group">
+                                    <span class="seg-thumb" data-thumb-for="format-group" aria-hidden="true"></span>
+                                    <label class="seg-option"><input type="radio" name="format" value="auto" checked><span>Auto</span></label>
+                                    <label class="seg-option"><input type="radio" name="format" value="image/jpeg"><span>JPEG</span></label>
+                                    <label class="seg-option"><input type="radio" name="format" value="image/png"><span>PNG</span></label>
+                                    <label class="seg-option"><input type="radio" name="format" value="image/webp"><span>WebP</span></label>
+                                </div>
+                            </fieldset>
                             <p id="format-hint" class="hint">Keeps the source format. GIFs are saved as PNG. Transparency is preserved unless you choose JPEG.</p>
                         </div>
 
                         <div class="field">
-                            <label for="resize"><svg class="icon label-icon" aria-hidden="true" focusable="false"><use href="#icon-expand"></use></svg>Size</label>
-                            <select id="resize" aria-describedby="resize-hint">
-                                <option value="original" selected>Original</option>
-                                <option value="75">75% of original</option>
-                                <option value="50">50% of original</option>
-                                <option value="custom">Custom…</option>
-                            </select>
+                            <fieldset class="segmented-fieldset" aria-describedby="resize-hint">
+                                <legend class="field-legend"><svg class="icon label-icon" aria-hidden="true" focusable="false"><use href="#icon-expand"></use></svg>Size</legend>
+                                <div class="segmented" id="resize-group">
+                                    <span class="seg-thumb" data-thumb-for="resize-group" aria-hidden="true"></span>
+                                    <label class="seg-option"><input type="radio" name="resize" value="original" checked><span>Original</span></label>
+                                    <label class="seg-option"><input type="radio" name="resize" value="75"><span>75%</span></label>
+                                    <label class="seg-option"><input type="radio" name="resize" value="50"><span>50%</span></label>
+                                    <label class="seg-option"><input type="radio" name="resize" value="custom"><span>Custom</span></label>
+                                </div>
+                            </fieldset>
                             <div id="custom-size" class="custom-size" hidden>
                                 <div>
                                     <label for="custom-width">Width</label>
-                                    <input id="custom-width" type="number" min="1" max="16384" step="1" inputmode="numeric" placeholder="Auto">
+                                    <div class="input-unit">
+                                        <input id="custom-width" type="number" min="1" max="16384" step="1" inputmode="numeric" placeholder="Auto">
+                                        <span aria-hidden="true">px</span>
+                                    </div>
                                 </div>
                                 <div>
                                     <label for="custom-height">Height</label>
-                                    <input id="custom-height" type="number" min="1" max="16384" step="1" inputmode="numeric" placeholder="Auto">
+                                    <div class="input-unit">
+                                        <input id="custom-height" type="number" min="1" max="16384" step="1" inputmode="numeric" placeholder="Auto">
+                                        <span aria-hidden="true">px</span>
+                                    </div>
                                 </div>
                             </div>
                             <p id="resize-hint" class="hint">Leave one field blank to scale from the other. Images are never enlarged.</p>
                         </div>
                     </fieldset>
+
+                    <p id="stale-note" class="stale-note" hidden>
+                        <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-info"></use></svg>
+                        <span>Settings changed. Compress again to apply.</span>
+                    </p>
 
                     <div class="settings-actions">
                         <button id="compress-button" class="btn btn-primary" type="button" disabled>
@@ -537,14 +615,18 @@
                     </p>
 
                     <div id="summary" class="summary" hidden>
-                        <div>
-                            <p class="summary-text">
-                                <svg class="icon summary-icon" aria-hidden="true" focusable="false"><use href="#icon-check"></use></svg>
-                                <span id="summary-text"></span>
-                            </p>
-                            <p id="summary-sub" class="summary-sub"></p>
+                        <div class="summary-lead">
+                            <span id="summary-pct" class="summary-pct" aria-hidden="true">0%</span>
+                            <div class="summary-body">
+                                <p class="summary-text">
+                                    <svg class="icon summary-icon" aria-hidden="true" focusable="false"><use href="#icon-check"></use></svg>
+                                    <span id="summary-text"></span>
+                                </p>
+                                <p id="summary-sub" class="summary-sub"></p>
+                                <div class="summary-meter" aria-hidden="true"><div id="summary-meter-fill" class="summary-meter-fill"></div></div>
+                            </div>
                         </div>
-                        <button id="download-all" class="btn btn-primary btn-small" type="button" disabled>
+                        <button id="download-all" class="btn btn-success btn-small" type="button" disabled>
                             <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-download"></use></svg>
                             Download all (.zip)
                         </button>
@@ -555,15 +637,81 @@
             </div>
         </section>
 
-        <section id="what-is-pixelshrink" class="about wrap" aria-labelledby="about-heading">
-            <p class="section-kicker">About the tool</p>
-            <h2 id="about-heading">What is PixelShrink?</h2>
-            <p class="about-lede">PixelShrink is a free, local-first image compressor for JPEG, PNG, WebP and GIF files. It runs in your browser, keeps your images on your device, and does not require an account, upload, or file limit.</p>
-            <div class="about-body">
-                <p>Most online compressors send your image to a server to process it. PixelShrink uses the browser's File API and Canvas instead. The file is decoded, resized if you ask, and re-encoded in the tab. Nothing is uploaded, and there is no analytics or advertising code on the page.</p>
-                <p>Compression results depend on the image, dimensions, format, and quality. A photograph usually gets smaller as JPEG or WebP; a screenshot may stay smaller as PNG; a file that is already optimized can grow when re-encoded. PixelShrink compares the result with the original and keeps the original when no resize or format change was requested and the result would be larger.</p>
-                <p>Read the <a href="./guide.html">image compression guide</a> for a practical explanation of formats, quality, resizing, and privacy.</p>
+        <section id="how-it-works" class="darkroom-band" aria-labelledby="how-heading">
+            <div class="wrap">
+                <div class="darkroom-head">
+                    <div>
+                        <p class="section-kicker">01 to 03 // Local pipeline</p>
+                        <h2 id="how-heading">How it works</h2>
+                    </div>
+                    <span class="darkroom-telemetry"><span class="live-dot"></span>0.0 KB sent to servers</span>
+                </div>
+                <div class="pipeline-wrap">
+                    <div class="pipeline-rail-track" aria-hidden="true">
+                        <div id="pipeline-rail-fill" class="pipeline-rail-fill"></div>
+                    </div>
+                    <ol class="steps">
+                        <li data-reveal>
+                            <span class="step-num">STAGE 01</span>
+                            <h3>Add images</h3>
+                            <p>Drop, paste, or browse. Files are decoded directly from disk in browser memory, never sent to a server.</p>
+                        </li>
+                        <li data-reveal>
+                            <span class="step-num">STAGE 02</span>
+                            <h3>Choose settings</h3>
+                            <p>Dial quality, format, and max size with instant visual feedback. Originals are never modified on disk.</p>
+                        </li>
+                        <li data-reveal>
+                            <span class="step-num">STAGE 03</span>
+                            <h3>Save the result</h3>
+                            <p>Inspect with split compare, then download individually or as a single zero-dependency ZIP archive.</p>
+                        </li>
+                    </ol>
+                </div>
+                <p class="darkroom-more"><a class="link-with-icon" href="./guide.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-book"></use></svg>Read the full image compression guide</a></p>
             </div>
+        </section>
+
+        <section id="what-is-pixelshrink" class="about wrap" aria-labelledby="about-heading">
+            <div class="about-head">
+                <div>
+                    <p class="section-kicker">Architecture &amp; craft</p>
+                    <h2 id="about-heading">What is PixelShrink?</h2>
+                </div>
+                <p class="about-lede">A free, local-first image compressor for JPEG, PNG, WebP and GIF files. Zero accounts, zero uploads, zero tracking, zero artificial limits.</p>
+            </div>
+
+            <div class="bento-grid">
+                <article class="bento-card bento-span-2 bento-accent" data-reveal>
+                    <div>
+                        <h3>Zero-Upload Architecture</h3>
+                        <p>Most compressors transmit your photos to remote servers. PixelShrink decodes and re-encodes strictly inside this tab with the File API and Canvas, backed by a Content Security Policy that forbids outbound connections.</p>
+                    </div>
+                    <code class="csp-badge">connect-src 'none'</code>
+                </article>
+                <article class="bento-card" data-reveal>
+                    <div>
+                        <h3>Smart Keep-Original</h3>
+                        <p>If re-encoding makes an unresized, same-format file larger, PixelShrink keeps your original bytes automatically.</p>
+                    </div>
+                    <div class="keep-demo" aria-hidden="true">
+                        <div class="keep-row"><span>ORIG</span><span class="keep-bar-orig"></span><span>840 KB</span></div>
+                        <div class="keep-row"><span>NEW</span><span class="keep-bar-new"></span><span>910 KB</span></div>
+                    </div>
+                </article>
+                <article class="bento-card" data-reveal>
+                    <div>
+                        <h3>Offline Ready</h3>
+                        <p>Works without a network connection after your first visit via a minimal same-origin service worker.</p>
+                    </div>
+                    <span class="format-chip">SW · APP SHELL</span>
+                </article>
+            </div>
+
+            <div class="about-body">
+                <p>Compression results depend on the image, dimensions, format, and quality. A photograph usually gets smaller as JPEG or WebP; a screenshot may stay smaller as PNG; a file that is already optimized can grow when re-encoded. Read the <a href="./guide.html">image compression guide</a> for practical details on formats, quality, resizing, and privacy.</p>
+            </div>
+
             <ul class="fact-list">
                 <li><strong>Input:</strong> JPEG, PNG, WebP and GIF files.</li>
                 <li><strong>Output:</strong> JPEG, PNG or WebP; GIF becomes a still PNG by default.</li>
@@ -574,7 +722,7 @@
             </ul>
 
             <h3 id="formats" class="about-subheading">Which format should I choose?</h3>
-            <div class="table-wrap">
+            <div class="table-wrap" data-reveal>
                 <table class="format-table">
                     <caption>Common image formats and how PixelShrink handles them</caption>
                     <thead>
@@ -587,104 +735,47 @@
                     </thead>
                     <tbody>
                         <tr>
-                            <th scope="row">JPEG</th>
+                            <th scope="row"><span class="format-chip">JPEG</span></th>
                             <td>Photographs and complex images</td>
-                            <td>No</td>
+                            <td><span class="pill-no">No</span></td>
                             <td>Lossy; quality applies; transparent areas become white</td>
                         </tr>
                         <tr>
-                            <th scope="row">PNG</th>
+                            <th scope="row"><span class="format-chip">PNG</span></th>
                             <td>Screenshots, graphics, lossless output</td>
-                            <td>Yes</td>
+                            <td><span class="pill-yes">Yes</span></td>
                             <td>Lossless; the quality slider does not apply</td>
                         </tr>
                         <tr>
-                            <th scope="row">WebP</th>
+                            <th scope="row"><span class="format-chip">WebP</span></th>
                             <td>Modern web photos and graphics</td>
-                            <td>Yes</td>
+                            <td><span class="pill-yes">Yes</span></td>
                             <td>Quality applies; transparency is preserved</td>
                         </tr>
                         <tr>
-                            <th scope="row">GIF</th>
+                            <th scope="row"><span class="format-chip">GIF</span></th>
                             <td>Simple animation input</td>
-                            <td>Limited</td>
+                            <td><span class="pill-limited">Limited</span></td>
                             <td>First frame only; saved as PNG by default</td>
                         </tr>
                     </tbody>
                 </table>
             </div>
-            <p class="updated">Last updated 1 November 2026 · <a class="link-with-icon" href="./guide.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-book"></use></svg>Read the full guide</a></p>
+            <p class="updated">Last updated 22 December 2026 · <a class="link-with-icon" href="./guide.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-book"></use></svg>Read the full guide</a> · <a href="./formats.html">Format reference</a> · <a href="./compare.html">Compare tools</a> · <a href="./faq.html">FAQ</a></p>
         </section>
 
-        <section id="how-it-works" class="strip wrap" aria-labelledby="how-heading">
-            <h2 id="how-heading">How it works</h2>
-            <ol class="steps">
-                <li>
-                    <span class="step-num">01</span>
-                    <h3>Add images</h3>
-                    <p>Drop, paste, or browse. Files are read locally, never sent to a server.</p>
-                </li>
-                <li>
-                    <span class="step-num">02</span>
-                    <h3>Choose settings</h3>
-                    <p>Pick a format, quality, and size. Defaults are sensible, and originals are never modified.</p>
-                </li>
-                <li>
-                    <span class="step-num">03</span>
-                    <h3>Save the result</h3>
-                    <p>Download images individually or as one ZIP. Everything is generated on your device.</p>
-                </li>
-            </ol>
-            <p class="section-more"><a class="link-with-icon" href="./guide.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-book"></use></svg>Read the full image compression guide</a></p>
-        </section>
-
-        <section id="faq" class="faq wrap" aria-labelledby="faq-heading">
-            <h2 id="faq-heading">Frequently asked questions</h2>
-
-            <details>
-                <summary>Are my images uploaded?</summary>
-                <p>No. PixelShrink reads files with the browser's File API, draws them to a local canvas, and saves the result in memory. There is no upload endpoint, no account, and no third-party script. The page's Content Security Policy also blocks outbound connections.</p>
-            </details>
-
-            <details>
-                <summary>Is there a file limit?</summary>
-                <p>No file-count limit and no artificial file-size limit. The only constraints are your device's memory and the browser's canvas limits. Very large images are scaled down automatically when a canvas would be too big; the result's dimensions are shown in the queue.</p>
-            </details>
-
-            <details>
-                <summary>What happens to GIFs and transparent images?</summary>
-                <p>GIF input uses the first frame and is saved as PNG by default. Transparency is preserved for PNG, WebP, and GIF input. If you choose JPEG, transparent areas are filled with white because JPEG does not support transparency.</p>
-            </details>
-
-            <details>
-                <summary>What if the compressed file is larger?</summary>
-                <p>PixelShrink compares the encoded result with the original. If no resize or format change was requested and the result would be larger, it keeps the original bytes instead of making the file worse. That row is marked “original kept”.</p>
-            </details>
-
-            <details>
-                <summary>Does compressing an image reduce quality?</summary>
-                <p>Lossy formats such as JPEG and WebP can discard detail as the quality setting drops. PNG output is lossless, so the quality slider does not apply. Compare the result at its intended display size before deleting the original; the <a href="./guide.html#quality-loss">guide explains the trade-offs</a>.</p>
-            </details>
-
-            <details>
-                <summary>Which format should I choose?</summary>
-                <p>Use JPEG for photographs when transparency is not needed, PNG for screenshots or graphics that need lossless output, and WebP when you want a smaller modern file with optional transparency. GIF input becomes a still PNG. The <a href="#formats">format guide</a> above and the <a href="./guide.html#formats">full guide</a> explain the details.</p>
-            </details>
-
-            <details>
-                <summary>Does it work offline?</summary>
-                <p>Yes, after the first visit. A service worker caches the app itself, so compression can run without a network. The service worker only stores this site's files; it never caches or transmits your images.</p>
-            </details>
-
-            <details>
-                <summary>Do I need an account or an install?</summary>
-                <p>No. PixelShrink runs in a modern browser with no account, sign-up, or installation. It works on desktop and mobile, and you can add images with drag and drop, the file picker, or paste.</p>
-            </details>
-
-            <details>
-                <summary>Is it really free?</summary>
-                <p>Yes. No ads, no accounts, no tracking, and no paid tier. The code is MIT licensed and the source is on GitHub. If you find a bug, open an issue.</p>
-            </details>
+        <section class="faq-cta-band wrap" aria-labelledby="faq-cta-heading">
+            <div class="faq-cta">
+                <div>
+                    <p class="eyebrow">Questions</p>
+                    <h2 id="faq-cta-heading">Need answers on uploads, limits, or formats?</h2>
+                    <p>Read the 9 most common questions about local processing, Canvas limits, GIFs, transparency, and offline support.</p>
+                </div>
+                <a class="btn btn-secondary" href="./faq.html">
+                    Read FAQ
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-right"></use></svg>
+                </a>
+            </div>
         </section>
     </main>
 
@@ -699,25 +790,79 @@
             </div>
             <nav class="footer-links" aria-label="Footer">
                 <a href="./">Compressor</a>
+                <a href="./formats.html">Formats</a>
+                <a href="./compare.html">Compare</a>
                 <a href="./guide.html">Guide</a>
+                <a href="./faq.html">FAQ</a>
                 <a href="./privacy.html">Privacy</a>
                 <a href="https://github.com/sandeshwar/image-compressor" target="_blank" rel="noopener noreferrer">Source code</a>
                 <a href="https://github.com/sandeshwar/image-compressor/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT license</a>
             </nav>
             <p class="footer-copy">© 2026 PixelShrink</p>
         </div>
+        <p class="footer-wordmark" aria-hidden="true">PixelShrink</p>
     </footer>
 
     <dialog id="preview-dialog" class="dialog" aria-labelledby="preview-title">
         <div class="dialog-head">
             <h2 id="preview-title" class="dialog-title">Preview</h2>
-            <button type="button" class="icon-btn" data-close aria-label="Close preview" title="Close preview">
-                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-x"></use></svg>
-            </button>
+            <div class="dialog-controls">
+                <div class="compare-modes" id="compare-modes" role="group" aria-label="Comparison view">
+                    <span class="compare-thumb" data-thumb-for="compare-modes" aria-hidden="true"></span>
+                    <button type="button" class="compare-mode" data-compare-mode="split" aria-pressed="true">Split</button>
+                    <button type="button" class="compare-mode" data-compare-mode="side" aria-pressed="false">Side by side</button>
+                    <button type="button" class="compare-mode" data-compare-mode="single" aria-pressed="false">Result</button>
+                </div>
+                <button type="button" class="icon-btn" data-close aria-label="Close preview" title="Close preview">
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-x"></use></svg>
+                </button>
+            </div>
         </div>
         <div class="dialog-body">
-            <div class="preview-frame">
+            <div id="compare-split-view" class="preview-stage">
+                <span class="compare-tag compare-tag-left" aria-hidden="true">Original</span>
+                <span class="compare-tag compare-tag-right" aria-hidden="true">Compressed</span>
+                <div class="compare-frame">
+                    <img id="preview-result-split" alt="" decoding="async">
+                    <img id="preview-original-split" class="compare-original" alt="" decoding="async">
+                    <div class="compare-divider" aria-hidden="true">
+                        <span class="compare-knob">
+                            <svg class="icon" focusable="false"><use href="#icon-compare"></use></svg>
+                        </span>
+                    </div>
+                    <input id="compare-scrubber" class="compare-scrubber" type="range" min="0" max="100" value="50" aria-label="Before and after comparison position">
+                </div>
+            </div>
+            <div id="compare-side-view" class="side-by-side" hidden>
+                <div class="side-pane">
+                    <div class="side-pane-label"><span>Original</span><span id="side-original-size"></span></div>
+                    <div class="side-pane-img"><img id="preview-original-side" alt="" decoding="async"></div>
+                </div>
+                <div class="side-pane">
+                    <div class="side-pane-label"><span>Compressed</span><span id="side-result-size"></span></div>
+                    <div class="side-pane-img"><img id="preview-result-side" alt="" decoding="async"></div>
+                </div>
+            </div>
+            <div id="compare-single-view" class="preview-frame" hidden>
                 <img id="preview-image" alt="" width="1200" height="800" decoding="async">
+            </div>
+            <div class="preview-meta-grid">
+                <div class="meta-stat">
+                    <span class="meta-stat-label">Original</span>
+                    <span id="preview-stat-original" class="meta-stat-value"></span>
+                </div>
+                <div class="meta-stat">
+                    <span class="meta-stat-label">Compressed</span>
+                    <span id="preview-stat-compressed" class="meta-stat-value"></span>
+                </div>
+                <div class="meta-stat is-accent">
+                    <span class="meta-stat-label">Savings</span>
+                    <span id="preview-stat-saved" class="meta-stat-value"></span>
+                </div>
+                <div class="meta-stat">
+                    <span class="meta-stat-label">Dimensions</span>
+                    <span id="preview-stat-dims" class="meta-stat-value"></span>
+                </div>
             </div>
             <p id="preview-meta" class="preview-meta"></p>
             <p id="preview-note" class="hint" hidden></p>
@@ -736,12 +881,12 @@
 
     <template id="file-row-template">
         <li class="file-row">
-            <div class="file-thumb">
-                <img alt="" width="48" height="48" loading="lazy" decoding="async">
+            <button type="button" class="file-thumb" data-action="preview" aria-label="Preview image" disabled>
+                <img alt="" width="52" height="52" loading="lazy" decoding="async">
                 <span class="file-thumb-placeholder" hidden>
                     <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-alert"></use></svg>
                 </span>
-            </div>
+            </button>
             <div class="file-main">
                 <div class="file-name-line">
                     <p class="file-name"></p>
@@ -755,6 +900,7 @@
             </div>
             <div class="file-stats">
                 <p class="file-size"><span class="file-original"></span> <span aria-hidden="true">→</span> <span class="file-result">Pending</span></p>
+                <div class="file-meter" aria-hidden="true" hidden><div class="file-meter-fill"></div></div>
                 <p class="file-saving"></p>
             </div>
             <div class="file-actions">

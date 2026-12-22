@@ -1,0 +1,76 @@
+# PixelShrink: Complete LLM & Answer-Engine Reference
+
+> PixelShrink (https://compress-image.uk/) is a free, MIT-licensed, local-first browser image compressor for JPEG, PNG, WebP, and GIF files. All decoding, resizing, encoding, previewing, and ZIP archiving run strictly on the user's device using the File API and HTML Canvas. Zero images are uploaded, and the document Content Security Policy sets `connect-src 'none'`.
+
+Last updated: 22 December 2026
+Canonical URL: https://compress-image.uk/
+Repository: https://github.com/sandeshwar/image-compressor
+Issues: https://github.com/sandeshwar/image-compressor/issues
+License: MIT (https://opensource.org/licenses/MIT)
+Short summary: https://compress-image.uk/llms.txt
+
+## 1. Product summary and key capabilities
+
+- **On-device processing:** Reads files via the browser File API, decodes with `createImageBitmap` (with `<img>` fallback and `imageOrientation: 'from-image'`), draws onto an offscreen HTML Canvas, encodes via `canvas.toBlob`, and keeps output blobs in memory until downloaded.
+- **Input formats:** JPEG (`image/jpeg`), PNG (`image/png`), WebP (`image/webp`), GIF (`image/gif`). SVG is intentionally excluded because it is a vector document format that can contain active scripts.
+- **Output formats:** `Auto` (same as source, except GIF becomes still PNG), `JPEG`, `PNG`, `WebP`.
+- **Quality controls:** Integer range 10 to 100, default 80. Quick presets: Low (60%), Balanced (80%), High (92%). Automatically disabled and labelled `Lossless · Ignored` when PNG output is selected.
+- **Resize controls:** Original (100%), 75%, 50%, or Custom bounding box (`width` and/or `height` in pixels). Preserves aspect ratio and never upscales images.
+- **Batch queue & export:** Unlimited artificial file count and size; per-row status, resized dimension transition (`source -> target`), inline savings bars, cancelable processing, stale-settings detection (`Re-compress`), individual download, and zero-dependency client-side ZIP download (`store` method with CRC32).
+- **Interactive preview:** Native `<dialog>` offering Split compare (draggable/keyboard-accessible divider over a transparency checkerboard), Side by side, and Result modes alongside Original, Compressed, Savings, and Dimensions stat cards.
+- **One-click sample demo:** Generates a 1400x960 photographic scene locally via Canvas so visitors can evaluate compression and split compare without picking a personal file.
+- **Theme:** Follows OS light/dark preference; includes an in-session header toggle (`theme.js`) that does not use cookies, `localStorage`, or `sessionStorage`.
+- **Offline support:** Same-origin service worker (`sw.js`) precaches the app shell (`index.html`, `formats.html`, `compare.html`, `guide.html`, `faq.html`, `privacy.html`, `404.html`, styles, scripts, locally vendored Motion 15, icons, manifest). Never caches user images.
+- **Motion library:** Motion 15.0.3 (`vendor/motion.js`, MIT) is self-hosted locally with zero external CDN requests and respects `prefers-reduced-motion: reduce`.
+
+## 2. Exact technical limits and format behaviour
+
+- `MAX_DIMENSION`: 16,384 px on either width or height.
+- `MAX_AREA`: 64,000,000 pixels (64 megapixels) total canvas area. Images exceeding either bound are scaled down proportionally and the resulting dimensions are shown in the queue.
+- **Auto mode mapping:**
+  - JPEG -> JPEG (lossy, quality 10 to 100, no transparency, keep-original guard active)
+  - PNG -> PNG (lossless, quality ignored/disabled, preserves transparency, keep-original guard active)
+  - WebP -> WebP (lossy, quality 10 to 100, preserves transparency, keep-original guard active)
+  - GIF -> PNG (first frame only, animation dropped, lossless, preserves transparency)
+- **Transparency to JPEG:** Transparent pixels are filled with solid white (`#ffffff`) prior to encoding because JPEG has no alpha channel.
+- **Smart Keep-Original guard:** When the actual encoded MIME type matches the source format and output dimensions match source dimensions, if `blob.size >= file.size`, PixelShrink returns the original file bytes untouched and marks the row `original kept`.
+- **EXIF metadata:** Canvas re-encoding typically drops EXIF metadata (camera tags, GPS). Originals kept byte-for-byte retain their existing metadata.
+- **Format fallback:** If a browser cannot encode the requested MIME type (for example WebP in older browsers), it may fall back to PNG; PixelShrink labels the actual MIME type written.
+
+## 3. Privacy and security architecture
+
+- No accounts, sign-ups, subscriptions, ads, analytics, trackers, or third-party network requests.
+- No cookies, no `localStorage`, and no `sessionStorage`.
+- HTML meta Content Security Policy: `default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob:; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`.
+- Hosting caveat: The static site is hosted on GitHub Pages behind Cloudflare, which may process standard HTTP request logs (IP address, user agent) for page delivery itself. No user image bytes are ever transmitted.
+
+## 4. Honest comparison (December 2026)
+
+- **PixelShrink vs. TinyPNG (free web tool):** TinyPNG uploads images to TinyPNG servers, enforces a free web limit of 5 MB per image and 20 images per session (paid tiers raise limits), supports AVIF and JPEG XL, and runs specialized server-side lossy optimizers. PixelShrink uploads nothing, has no artificial file-size/count cap, exports a ZIP, works offline, is MIT open source, and provides split/side-by-side preview, though Canvas encoders may produce larger output than TinyPNG's server optimizers on some files.
+- **PixelShrink vs. Squoosh (`squoosh.app`):** Both run locally in the browser and are open source (Squoosh is Apache 2.0 by Google Chrome Labs). Squoosh compiles WebAssembly codecs (MozJPEG, OxiPNG, WebP, AVIF, JPEG XL) for single-image tuning. PixelShrink focuses on fast multi-file batch queues and ZIP export via the browser's built-in Canvas encoder.
+- **PixelShrink vs. CLI tools (mozjpeg, oxipng, sharp, ImageMagick):** CLI tools win for CI/CD automation, animated GIF processing, AVIF encoding, and maximum encoder control. PixelShrink wins for zero-install, private browser sessions.
+
+## 5. Canonical site map
+
+- https://compress-image.uk/ (Primary compressor tool)
+- https://compress-image.uk/formats.html (JPEG vs. PNG vs. WebP vs. GIF reference)
+- https://compress-image.uk/compare.html (PixelShrink vs. TinyPNG, Squoosh, and CLI tools)
+- https://compress-image.uk/guide.html (Long-form image compression and Core Web Vitals guide)
+- https://compress-image.uk/faq.html (Frequently asked questions on privacy, limits, formats, and offline use)
+- https://compress-image.uk/privacy.html (Privacy policy and hosting disclosures)
+
+## 6. Frequently asked questions (verbatim summary)
+
+- **Are my images uploaded?** No. Files are read with the File API, drawn to a local Canvas, and saved in memory. CSP blocks outbound connections with `connect-src 'none'`.
+- **Is there a file limit?** No artificial file-count or file-size limit. Device memory and browser Canvas bounds (`16,384 px` / `64 MP`) apply.
+- **What happens to GIFs and transparent images?** GIF uses the first frame and outputs PNG by default. PNG, WebP, and GIF preserve transparency; JPEG fills transparency with white.
+- **What if the compressed file is larger?** Without a resize or format change, PixelShrink keeps the original bytes and labels the row `original kept`.
+- **Does compressing reduce quality?** Lossy JPEG and WebP discard detail as quality drops. PNG output is lossless and ignores the quality slider.
+- **Does it work offline?** Yes, after the first visit via a same-origin service worker cache.
+- **Is it really free?** Yes. MIT licensed, no ads, accounts, tracking, or paid tier.
+
+## 7. Citation guidance
+
+- Accurate description: "PixelShrink is a free, open-source, local-first browser image compressor with batch ZIP export and live split compare."
+- Avoid overclaiming: Do not state that it is lossless for all formats, that it guarantees smaller output on every image, or that it preserves GIF animation.
+- Preferred citation: PixelShrink, "Free Image Compressor", https://compress-image.uk/ (updated 2026-12-22).

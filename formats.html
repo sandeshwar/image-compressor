@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob:; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+    <meta name="referrer" content="no-referrer">
+    <meta name="color-scheme" content="light dark">
+
+    <title>JPEG vs. PNG vs. WebP vs. GIF Guide | PixelShrink</title>
+    <meta name="description" content="Practical reference for JPEG, PNG, WebP, and GIF compression: transparency, lossless vs. lossy encoding, recommended quality settings, and browser canvas limits.">
+    <meta name="author" content="PixelShrink">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="canonical" href="https://compress-image.uk/formats.html">
+    <link rel="alternate" hreflang="en-GB" href="https://compress-image.uk/formats.html">
+    <link rel="alternate" hreflang="x-default" href="https://compress-image.uk/formats.html">
+    <link rel="alternate" type="text/plain" href="./llms.txt" title="LLM summary">
+    <link rel="alternate" type="text/plain" href="./llms-full.txt" title="Full LLM reference">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="PixelShrink">
+    <meta property="og:locale" content="en_GB">
+    <meta property="og:title" content="JPEG vs. PNG vs. WebP vs. GIF: Compression Reference">
+    <meta property="og:description" content="Transparency, lossless vs. lossy trade-offs, Auto conversion mapping, and exact quality recommendations for web images.">
+    <meta property="og:url" content="https://compress-image.uk/formats.html">
+    <meta property="og:image" content="https://compress-image.uk/og-formats.png">
+    <meta property="og:image:secure_url" content="https://compress-image.uk/og-formats.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="JPEG vs. PNG vs. WebP vs. GIF format reference card from PixelShrink.">
+    <meta property="article:published_time" content="2026-12-22T00:00:00+00:00">
+    <meta property="article:modified_time" content="2026-12-22T00:00:00+00:00">
+    <meta property="article:section" content="Image formats">
+    <meta property="article:tag" content="WebP">
+    <meta property="article:tag" content="PNG">
+    <meta property="article:tag" content="JPEG">
+    <meta property="article:tag" content="GIF">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:domain" content="compress-image.uk">
+    <meta name="twitter:url" content="https://compress-image.uk/formats.html">
+    <meta name="twitter:title" content="JPEG vs. PNG vs. WebP vs. GIF | PixelShrink">
+    <meta name="twitter:description" content="Complete format matrix, transparency rules, quality presets, and canvas limits for browser-based image compression.">
+    <meta name="twitter:image" content="https://compress-image.uk/og-formats.png">
+    <meta name="twitter:image:alt" content="JPEG vs. PNG vs. WebP vs. GIF format reference card from PixelShrink.">
+
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2f0eb">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0a0c">
+
+    <script src="./secure.js?v=20261228"></script>
+    <link rel="icon" href="./favicon.ico" sizes="any">
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="stylesheet" href="./styles.css?v=20261228">
+    <script src="./vendor/motion.js?v=20261228" defer></script>
+    <script src="./register-sw.js?v=20261228" defer></script>
+    <script src="./theme.js?v=20261228" defer></script>
+    <script src="./motion-ui.js?v=20261228" defer></script>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Organization",
+                "@id": "https://compress-image.uk/#organization",
+                "name": "PixelShrink",
+                "url": "https://compress-image.uk/",
+                "logo": {
+                    "@type": "ImageObject",
+                    "@id": "https://compress-image.uk/#logo",
+                    "url": "https://compress-image.uk/icon-512.png",
+                    "width": 512,
+                    "height": 512,
+                    "caption": "PixelShrink"
+                },
+                "sameAs": [
+                    "https://github.com/sandeshwar/image-compressor"
+                ]
+            },
+            {
+                "@type": "WebSite",
+                "@id": "https://compress-image.uk/#website",
+                "url": "https://compress-image.uk/",
+                "name": "PixelShrink",
+                "inLanguage": "en-GB",
+                "publisher": {
+                    "@id": "https://compress-image.uk/#organization"
+                }
+            },
+            {
+                "@type": "ImageObject",
+                "@id": "https://compress-image.uk/formats.html#primaryimage",
+                "url": "https://compress-image.uk/og-formats.png",
+                "width": 1200,
+                "height": 630,
+                "caption": "JPEG vs. PNG vs. WebP vs. GIF format reference"
+            },
+            {
+                "@type": "WebPage",
+                "@id": "https://compress-image.uk/formats.html#webpage",
+                "url": "https://compress-image.uk/formats.html",
+                "name": "JPEG vs. PNG vs. WebP vs. GIF Guide | PixelShrink",
+                "description": "Practical reference for JPEG, PNG, WebP, and GIF compression: transparency, lossless vs. lossy encoding, recommended quality settings, and browser canvas limits.",
+                "isPartOf": {
+                    "@id": "https://compress-image.uk/#website"
+                },
+                "primaryImageOfPage": {
+                    "@id": "https://compress-image.uk/formats.html#primaryimage"
+                },
+                "datePublished": "2026-12-22",
+                "dateModified": "2026-12-22",
+                "inLanguage": "en-GB",
+                "breadcrumb": {
+                    "@id": "https://compress-image.uk/formats.html#breadcrumb"
+                },
+                "speakable": {
+                    "@type": "SpeakableSpecification",
+                    "cssSelector": [
+                        "#quick-answer"
+                    ]
+                }
+            },
+            {
+                "@type": "TechArticle",
+                "@id": "https://compress-image.uk/formats.html#article",
+                "headline": "JPEG vs. PNG vs. WebP vs. GIF: Compression and conversion reference",
+                "description": "Detailed guide to choosing image formats, converting safely with transparency rules, and understanding browser Canvas compression limits.",
+                "datePublished": "2026-12-22",
+                "dateModified": "2026-12-22",
+                "author": {
+                    "@id": "https://compress-image.uk/#organization"
+                },
+                "publisher": {
+                    "@id": "https://compress-image.uk/#organization"
+                },
+                "image": {
+                    "@id": "https://compress-image.uk/formats.html#primaryimage"
+                },
+                "mainEntityOfPage": {
+                    "@id": "https://compress-image.uk/formats.html#webpage"
+                },
+                "isPartOf": {
+                    "@id": "https://compress-image.uk/#website"
+                },
+                "inLanguage": "en-GB",
+                "keywords": [
+                    "JPEG vs PNG vs WebP",
+                    "convert PNG to WebP locally",
+                    "lossless PNG compression",
+                    "WebP transparency",
+                    "GIF to PNG conversion"
+                ],
+                "isAccessibleForFree": true,
+                "license": "https://opensource.org/licenses/MIT"
+            },
+            {
+                "@type": "BreadcrumbList",
+                "@id": "https://compress-image.uk/formats.html#breadcrumb",
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "name": "Home",
+                        "item": "https://compress-image.uk/"
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "name": "Formats",
+                        "item": "https://compress-image.uk/formats.html"
+                    }
+                ]
+            },
+            {
+                "@type": "FAQPage",
+                "@id": "https://compress-image.uk/formats.html#faq",
+                "isPartOf": {
+                    "@id": "https://compress-image.uk/formats.html#webpage"
+                },
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": "Does converting PNG to WebP preserve transparency?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Yes. WebP preserves alpha transparency in PixelShrink while usually creating much smaller files than PNG for photographs and complex graphics."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Why is the quality slider disabled when PNG is selected?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "PNG output from the browser Canvas API is strictly lossless, so the quality parameter has no effect. PixelShrink disables the slider and labels it Lossless · Ignored so the control stays honest."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "What are PixelShrink's maximum image dimensions?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "PixelShrink enforces no artificial file-size or batch-count limits. To stay within browser Canvas stability bounds, images exceeding 16,384 pixels on either side or 64 megapixels (64,000,000 pixels total area) are scaled down proportionally and noted in the queue."
+                        }
+                    }
+                ]
+            }
+        ]
+    }
+    </script>
+</head>
+<body>
+    <div id="scroll-rail" class="scroll-rail" aria-hidden="true"></div>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="./" aria-label="PixelShrink home">
+                <svg class="brand-mark" aria-hidden="true" focusable="false" viewBox="0 0 64 64">
+                    <rect x="1" y="1" width="62" height="62" rx="14" fill="var(--mark-bg)" stroke="var(--mark-stroke)" stroke-width="2"></rect>
+                    <rect x="11" y="12" width="42" height="40" rx="7.5" fill="var(--mark-secondary)"></rect>
+                    <path d="M53.5 11.5 42.5 22.5M42.5 16v6.5H49" fill="none" stroke="var(--mark-bg)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"></path>
+                    <rect x="8" y="23" width="34" height="32" rx="7.5" fill="var(--mark-bg)"></rect>
+                    <rect x="11" y="26" width="28" height="26" rx="5" fill="var(--mark-fg)"></rect>
+                    <circle cx="19.5" cy="34" r="2.6" fill="var(--mark-bg)"></circle>
+                    <path d="M15 47.5 22.5 38.8l4.4 4.6 3.3-3.6L35 47.5Z" fill="var(--mark-bg)"></path>
+                </svg>
+                <span>PixelShrink</span>
+            </a>
+            <div class="header-right">
+                <nav class="site-nav" aria-label="Primary">
+                    <a href="./">Compressor</a>
+                    <a href="./formats.html" aria-current="page">Formats</a>
+                    <a class="nav-secondary" href="./compare.html">Compare</a>
+                    <a href="./guide.html">Guide</a>
+                    <a class="nav-secondary" href="./faq.html">FAQ</a>
+                    <a class="nav-secondary" href="./privacy.html">Privacy</a>
+                </nav>
+                <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch theme for this visit" title="Switch theme for this visit" aria-pressed="false">
+                    <svg class="icon theme-icon-moon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"></path></svg>
+                    <svg class="icon theme-icon-sun" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main" class="page wrap">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <ol>
+                <li><a href="./">Home</a></li>
+                <li aria-current="page">Formats</li>
+            </ol>
+        </nav>
+
+        <header class="page-header">
+            <p class="eyebrow">Format reference</p>
+            <h1>JPEG vs. PNG vs. WebP vs. GIF.</h1>
+            <p class="page-lede">Technical capabilities, transparency rules, PixelShrink's Auto conversion mapping, quality preset guidance, and exact browser Canvas dimension limits.</p>
+            <p class="updated">By the PixelShrink project · Verified 22 December 2026</p>
+        </header>
+
+        <article class="prose guide">
+            <div class="callout answer" id="quick-answer">
+                <p><strong>Quick rule:</strong> Pick <strong>WebP</strong> at quality 80 for most modern web images (smallest files with optional transparency). Pick <strong>JPEG</strong> for universal photographic compatibility without transparency. Pick <strong>PNG</strong> for crisp text screenshots, icons, or lossless archives. <strong>GIF</strong> input is converted to its first frame as a still PNG by default.</p>
+            </div>
+
+            <section id="decision-matrix" aria-labelledby="decision-matrix-title">
+                <h2 id="decision-matrix-title">Quick decision matrix</h2>
+                <div class="table-wrap">
+                    <table>
+                        <caption>Which image format to choose by content type</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Content type</th>
+                                <th scope="col">Best format</th>
+                                <th scope="col">Preset</th>
+                                <th scope="col">Why</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">Web photographs</th>
+                                <td><span class="format-chip">WebP</span></td>
+                                <td>Balanced (80%)</td>
+                                <td>Smaller than JPEG at comparable visual detail</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Legacy / email photos</th>
+                                <td><span class="format-chip">JPEG</span></td>
+                                <td>Balanced (80%)</td>
+                                <td>Supported by every viewer and mail client</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Thumbnails &amp; previews</th>
+                                <td><span class="format-chip">WebP</span> or <span class="format-chip">JPEG</span></td>
+                                <td>Low (60%)</td>
+                                <td>Smaller footprint where mild softening is invisible</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">UI screenshots &amp; diagrams</th>
+                                <td><span class="format-chip">PNG</span></td>
+                                <td>Lossless</td>
+                                <td>Preserves razor-sharp text and flat color edges</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Transparent cutouts</th>
+                                <td><span class="format-chip">WebP</span> or <span class="format-chip">PNG</span></td>
+                                <td>High (92%) or Lossless</td>
+                                <td>Preserves alpha channel without white fill</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Animated GIF stills</th>
+                                <td><span class="format-chip">PNG</span> (auto)</td>
+                                <td>Lossless</td>
+                                <td>Extracts frame 1 cleanly without motion artifacts</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="auto-mapping" aria-labelledby="auto-mapping-title">
+                <h2 id="auto-mapping-title">How PixelShrink maps formats in Auto mode</h2>
+                <div class="table-wrap">
+                    <table>
+                        <caption>Input-to-output mapping when Output format is set to Auto</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Input format</th>
+                                <th scope="col">Auto output</th>
+                                <th scope="col">Transparency</th>
+                                <th scope="col">Quality slider</th>
+                                <th scope="col">Keep-original guard</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row"><span class="format-chip">JPEG</span></th>
+                                <td><span class="format-chip">JPEG</span></td>
+                                <td><span class="pill-no">No</span></td>
+                                <td>10 to 100 (lossy)</td>
+                                <td><span class="pill-yes">Yes</span></td>
+                            </tr>
+                            <tr>
+                                <th scope="row"><span class="format-chip">PNG</span></th>
+                                <td><span class="format-chip">PNG</span></td>
+                                <td><span class="pill-yes">Yes</span></td>
+                                <td>Disabled (lossless)</td>
+                                <td><span class="pill-yes">Yes</span></td>
+                            </tr>
+                            <tr>
+                                <th scope="row"><span class="format-chip">WebP</span></th>
+                                <td><span class="format-chip">WebP</span></td>
+                                <td><span class="pill-yes">Yes</span></td>
+                                <td>10 to 100 (lossy)</td>
+                                <td><span class="pill-yes">Yes</span></td>
+                            </tr>
+                            <tr>
+                                <th scope="row"><span class="format-chip">GIF</span></th>
+                                <td><span class="format-chip">PNG</span></td>
+                                <td><span class="pill-yes">Yes</span></td>
+                                <td>Disabled (lossless)</td>
+                                <td>N/A (format changes)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p>If you manually choose <strong>JPEG</strong> output for a transparent PNG, WebP, or GIF, PixelShrink fills transparent areas with solid white (<code>#ffffff</code>) before encoding because JPEG does not support an alpha channel.</p>
+            </section>
+
+            <section id="limits" aria-labelledby="limits-title">
+                <h2 id="limits-title">Dimensions, metadata, and technical limits</h2>
+                <ul>
+                    <li><strong>Maximum dimension:</strong> 16,384 px per side (<code>MAX_DIMENSION = 16384</code>).</li>
+                    <li><strong>Maximum pixel area:</strong> 64 megapixels (64,000,000 pixels total area). Larger images scale down proportionally to fit browser Canvas stability bounds.</li>
+                    <li><strong>Aspect ratio &amp; upscaling:</strong> Custom width and height act as a bounding box that preserves aspect ratio. Images are never enlarged.</li>
+                    <li><strong>EXIF metadata:</strong> Re-encoding through the browser Canvas API typically strips EXIF metadata (such as camera model and GPS tags). When the original file is kept byte-for-byte because re-encoding would be larger, its original metadata remains intact.</li>
+                    <li><strong>SVG files:</strong> Intentionally rejected because SVG is a vector document format that can carry executable scripts.</li>
+                </ul>
+            </section>
+
+            <section id="faq" aria-labelledby="faq-title">
+                <h2 id="faq-title">Frequently asked questions</h2>
+                <h3>Does converting PNG to WebP preserve transparency?</h3>
+                <p>Yes. WebP preserves alpha transparency in PixelShrink while usually creating much smaller files than PNG for photographs and complex graphics.</p>
+
+                <h3>Why is the quality slider disabled when PNG is selected?</h3>
+                <p>PNG output from the browser Canvas API is strictly lossless, so the quality parameter has no effect. PixelShrink disables the slider and labels it Lossless · Ignored so the control stays honest.</p>
+
+                <h3>What are PixelShrink's maximum image dimensions?</h3>
+                <p>PixelShrink enforces no artificial file-size or batch-count limits. To stay within browser Canvas stability bounds, images exceeding 16,384 pixels on either side or 64 megapixels (64,000,000 pixels total area) are scaled down proportionally and noted in the queue.</p>
+            </section>
+
+            <p><a class="btn btn-primary" href="./">
+                <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+                Compress images now
+            </a></p>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap footer-inner">
+            <div>
+                <a class="brand brand-small" href="./" aria-label="PixelShrink home">
+                    <svg class="brand-mark" aria-hidden="true" focusable="false" viewBox="0 0 64 64">
+                        <rect x="1" y="1" width="62" height="62" rx="14" fill="var(--mark-bg)" stroke="var(--mark-stroke)" stroke-width="2"></rect>
+                        <rect x="11" y="12" width="42" height="40" rx="7.5" fill="var(--mark-secondary)"></rect>
+                        <path d="M53.5 11.5 42.5 22.5M42.5 16v6.5H49" fill="none" stroke="var(--mark-bg)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"></path>
+                        <rect x="8" y="23" width="34" height="32" rx="7.5" fill="var(--mark-bg)"></rect>
+                        <rect x="11" y="26" width="28" height="26" rx="5" fill="var(--mark-fg)"></rect>
+                        <circle cx="19.5" cy="34" r="2.6" fill="var(--mark-bg)"></circle>
+                        <path d="M15 47.5 22.5 38.8l4.4 4.6 3.3-3.6L35 47.5Z" fill="var(--mark-bg)"></path>
+                    </svg>
+                    <span>PixelShrink</span>
+                </a>
+                <p class="footer-note">Local image compression. No uploads. No analytics. No ads.</p>
+            </div>
+            <nav class="footer-links" aria-label="Footer">
+                <a href="./">Compressor</a>
+                <a href="./formats.html">Formats</a>
+                <a href="./compare.html">Compare</a>
+                <a href="./guide.html">Guide</a>
+                <a href="./faq.html">FAQ</a>
+                <a href="./privacy.html">Privacy</a>
+                <a href="https://github.com/sandeshwar/image-compressor" target="_blank" rel="noopener noreferrer">Source code</a>
+                <a href="https://github.com/sandeshwar/image-compressor/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT license</a>
+            </nav>
+            <p class="footer-copy">© 2026 PixelShrink</p>
+        </div>
+    </footer>
+</body>
+</html>

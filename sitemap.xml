@@ -1,20 +1,63 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
     <url>
         <loc>https://compress-image.uk/</loc>
-        <lastmod>2026-11-01</lastmod>
+        <lastmod>2026-12-22</lastmod>
         <changefreq>monthly</changefreq>
         <priority>1.0</priority>
+        <image:image>
+            <image:loc>https://compress-image.uk/og-image.png</image:loc>
+            <image:title>PixelShrink: Shrink pixels with zero uploads</image:title>
+        </image:image>
+        <image:image>
+            <image:loc>https://compress-image.uk/icon-512.png</image:loc>
+            <image:title>PixelShrink app icon</image:title>
+        </image:image>
+    </url>
+    <url>
+        <loc>https://compress-image.uk/formats.html</loc>
+        <lastmod>2026-12-22</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.85</priority>
+        <image:image>
+            <image:loc>https://compress-image.uk/og-formats.png</image:loc>
+            <image:title>JPEG vs. PNG vs. WebP vs. GIF format reference</image:title>
+        </image:image>
+    </url>
+    <url>
+        <loc>https://compress-image.uk/compare.html</loc>
+        <lastmod>2026-12-22</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.85</priority>
+        <image:image>
+            <image:loc>https://compress-image.uk/og-compare.png</image:loc>
+            <image:title>PixelShrink vs. TinyPNG and Squoosh comparison</image:title>
+        </image:image>
     </url>
     <url>
         <loc>https://compress-image.uk/guide.html</loc>
-        <lastmod>2026-11-01</lastmod>
+        <lastmod>2026-12-22</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
+        <image:image>
+            <image:loc>https://compress-image.uk/og-guide.png</image:loc>
+            <image:title>How to compress images without uploading them</image:title>
+        </image:image>
+    </url>
+    <url>
+        <loc>https://compress-image.uk/faq.html</loc>
+        <lastmod>2026-12-22</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+        <image:image>
+            <image:loc>https://compress-image.uk/og-faq.png</image:loc>
+            <image:title>PixelShrink FAQ: answers on privacy, file limits, formats, and offline use</image:title>
+        </image:image>
     </url>
     <url>
         <loc>https://compress-image.uk/privacy.html</loc>
-        <lastmod>2026-11-01</lastmod>
+        <lastmod>2026-12-22</lastmod>
         <changefreq>yearly</changefreq>
         <priority>0.4</priority>
     </url>

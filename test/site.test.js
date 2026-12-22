@@ -8,8 +8,8 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = function (file) {
     return readFileSync(path.join(root, file), 'utf8');
 };
-const pages = ['index.html', 'guide.html', 'privacy.html', '404.html'];
-const indexable = ['index.html', 'guide.html', 'privacy.html'];
+const pages = ['index.html', 'formats.html', 'compare.html', 'guide.html', 'faq.html', 'privacy.html', '404.html'];
+const indexable = ['index.html', 'formats.html', 'compare.html', 'guide.html', 'faq.html', 'privacy.html'];
 
 function localPath(reference) {
     const withoutQuery = reference.split('?')[0].split('#')[0];
@@ -179,6 +179,7 @@ test('service worker precaches existing, version-matched assets', function () {
     });
     assert.ok(references.length >= 10, 'PRECACHE should include the app shell');
     assert.ok(references.indexOf('./guide.html') !== -1, 'PRECACHE should include the guide');
+    assert.ok(references.indexOf('./faq.html') !== -1, 'PRECACHE should include the FAQ');
 
     references.forEach(function (reference) {
         const file = reference === './' ? 'index.html' : localPath(reference);
@@ -291,7 +292,12 @@ test('structured data is valid, aligned to visible content, and has no fake rati
     const homeTypes = jsonLdNodes(read('index.html')).map(function (node) { return node['@type']; });
     assert.ok(homeTypes.indexOf('WebApplication') !== -1);
     assert.ok(homeTypes.indexOf('HowTo') !== -1);
-    assert.ok(homeTypes.indexOf('FAQPage') !== -1);
+    assert.equal(homeTypes.indexOf('FAQPage'), -1);
+
+    const faqTypes = jsonLdNodes(read('faq.html')).map(function (node) { return node['@type']; });
+    assert.ok(faqTypes.indexOf('WebPage') !== -1);
+    assert.ok(faqTypes.indexOf('BreadcrumbList') !== -1);
+    assert.ok(faqTypes.indexOf('FAQPage') !== -1);
 
     const guideTypes = jsonLdNodes(read('guide.html')).map(function (node) { return node['@type']; });
     assert.ok(guideTypes.indexOf('TechArticle') !== -1);
@@ -301,6 +307,16 @@ test('structured data is valid, aligned to visible content, and has no fake rati
     const privacyTypes = jsonLdNodes(read('privacy.html')).map(function (node) { return node['@type']; });
     assert.ok(privacyTypes.indexOf('WebPage') !== -1);
     assert.ok(privacyTypes.indexOf('BreadcrumbList') !== -1);
+
+    const compareTypes = jsonLdNodes(read('compare.html')).map(function (node) { return node['@type']; });
+    assert.ok(compareTypes.indexOf('TechArticle') !== -1);
+    assert.ok(compareTypes.indexOf('BreadcrumbList') !== -1);
+    assert.ok(compareTypes.indexOf('FAQPage') !== -1);
+
+    const formatsTypes = jsonLdNodes(read('formats.html')).map(function (node) { return node['@type']; });
+    assert.ok(formatsTypes.indexOf('TechArticle') !== -1);
+    assert.ok(formatsTypes.indexOf('BreadcrumbList') !== -1);
+    assert.ok(formatsTypes.indexOf('FAQPage') !== -1);
 
     const howTo = jsonLdNodes(read('index.html')).find(function (node) { return node['@type'] === 'HowTo'; });
     assert.equal(howTo.step.length, 3);
@@ -312,6 +328,7 @@ test('guide and internal links support search, answer engines, and users', funct
     const privacy = read('privacy.html');
 
     assert.ok(home.includes('href="./guide.html"'), 'home does not link to the guide');
+    assert.ok(home.includes('href="./faq.html"'), 'home does not link to the FAQ');
     assert.ok(guide.includes('href="./"'), 'guide does not link back to the compressor');
     assert.ok(guide.includes('href="./privacy.html"'), 'guide does not link to privacy');
     assert.ok(guide.includes('class="breadcrumbs"'), 'guide is missing visible breadcrumbs');
@@ -330,19 +347,35 @@ test('llms.txt, robots.txt, and sitemap expose the search and AI discovery layer
     assert.ok(llms.includes('GitHub'));
     assert.ok(llms.includes('Last updated'));
     assert.ok(llms.includes('guide.html'));
+    assert.ok(llms.includes('faq.html'));
+    assert.ok(llms.includes('formats.html'));
+    assert.ok(llms.includes('compare.html'));
+    assert.ok(llms.includes('llms-full.txt'));
+
+    const llmsFull = read('llms-full.txt');
+    assert.ok(llmsFull.includes('16,384 px'));
+    assert.ok(llmsFull.includes('64,000,000 pixels'));
+    assert.ok(llmsFull.includes('TinyPNG'));
+    assert.ok(llmsFull.includes('Squoosh'));
 
     const robots = read('robots.txt');
     assert.ok(robots.includes('Sitemap: https://compress-image.uk/sitemap.xml'));
     assert.ok(robots.includes('llms.txt'));
+    assert.ok(robots.includes('llms-full.txt'));
     assert.ok(robots.includes('OAI-SearchBot'));
     assert.ok(robots.includes('PerplexityBot'));
     assert.ok(robots.includes('Google-Extended'));
     assert.ok(robots.includes('GPTBot'));
+    assert.ok(robots.includes('DuckAssistBot'));
 
     const sitemap = read('sitemap.xml');
     assert.ok(sitemap.includes('https://compress-image.uk/'));
+    assert.ok(sitemap.includes('https://compress-image.uk/formats.html'));
+    assert.ok(sitemap.includes('https://compress-image.uk/compare.html'));
     assert.ok(sitemap.includes('https://compress-image.uk/guide.html'));
+    assert.ok(sitemap.includes('https://compress-image.uk/faq.html'));
     assert.ok(sitemap.includes('https://compress-image.uk/privacy.html'));
+    assert.ok(sitemap.includes('<image:image>'));
     const locs = sitemap.split('<loc>').slice(1).map(function (part) {
         return part.split('</loc>')[0].trim();
     });
@@ -350,7 +383,7 @@ test('llms.txt, robots.txt, and sitemap expose the search and AI discovery layer
         const file = loc === 'https://compress-image.uk/' ? 'index.html' : loc.replace('https://compress-image.uk/', '');
         assert.ok(existsSync(path.join(root, file)), 'sitemap URL has no file: ' + loc);
     });
-    assert.ok(sitemap.includes('2026-11-01'));
+    assert.ok(sitemap.includes('2026-12-22'));
 });
 
 test('security and discovery assets are present', function () {
@@ -361,11 +394,18 @@ test('security and discovery assets are present', function () {
     assert.match(headers, /Referrer-Policy:/);
     assert.match(headers, /frame-ancestors 'none'/);
 
-    ['og-image.png', 'favicon.svg', 'apple-touch-icon.png', 'LICENSE', 'SECURITY.md', 'llms.txt'].forEach(function (file) {
+    ['og-image.png', 'og-formats.png', 'og-compare.png', 'og-guide.png', 'og-faq.png', 'favicon.svg', 'apple-touch-icon.png', 'LICENSE', 'SECURITY.md', 'llms.txt', 'llms-full.txt'].forEach(function (file) {
         assert.ok(existsSync(path.join(root, file)), file + ' is missing');
     });
-    assert.ok(read('index.html').includes('property="og:image:width" content="1200"'));
-    assert.ok(read('index.html').includes('property="og:image:height" content="630"'));
+    indexable.forEach(function (page) {
+        const html = read(page);
+        const ogMatch = html.match(/property="og:image" content="https:\/\/compress-image\.uk\/([^"]+)"/);
+        assert.ok(ogMatch, page + ' is missing canonical og:image');
+        assert.ok(existsSync(path.join(root, ogMatch[1])), page + ' og:image file missing: ' + ogMatch[1]);
+        assert.ok(html.includes('property="og:image:width" content="1200"'), page + ' missing og:image:width');
+        assert.ok(html.includes('property="og:image:height" content="630"'), page + ' missing og:image:height');
+        assert.ok(html.includes('name="twitter:domain" content="compress-image.uk"'), page + ' missing twitter:domain');
+    });
 });
 
 test('advertising, analytics, and fake ratings are gone', function () {
@@ -418,7 +458,7 @@ test('primary controls pair icons with visible text labels', function () {
 });
 
 test('copy and metadata contain no em dash characters', function () {
-    const files = pages.concat(['manifest.json', 'llms.txt', 'robots.txt', 'sitemap.xml', 'script.js', 'styles.css', 'README.md']);
+    const files = pages.concat(['manifest.json', 'llms.txt', 'llms-full.txt', 'robots.txt', 'sitemap.xml', 'script.js', 'theme.js', 'motion-ui.js', 'styles.css', 'README.md', 'aeo/brand.json', 'aeo/prompts.md', 'aeo/paste-pack.md', 'social/launch-kit.md']);
     files.forEach(function (file) {
         assert.equal(read(file).includes(String.fromCharCode(0x2014)), false, file + ' contains an em dash');
     });

@@ -1,0 +1,54 @@
+{
+  "brand": "PixelShrink",
+  "aliases": ["Pixel Shrink", "PixelShrink Image Compressor", "compress-image.uk"],
+  "domain": "compress-image.uk",
+  "sells": "free local-first browser image compressor",
+  "description": "PixelShrink is a free, MIT-licensed, local-first browser image compressor for JPEG, PNG, WebP, and GIF files with batch ZIP export and live split compare. Zero images are uploaded.",
+  "buyers": "web developers, designers, bloggers, marketers, and privacy-conscious users who need smaller images without uploading sensitive files",
+  "market": "UK",
+  "devtool": false,
+  "docs": "https://compress-image.uk/guide.html",
+  "audiences": [
+    {
+      "title": "Web developers and designers",
+      "blurb": "builders optimizing photos, hero images, and screenshots for Core Web Vitals"
+    },
+    {
+      "title": "Privacy-conscious users",
+      "blurb": "people compressing ID scans, client drafts, receipts, or personal photos who cannot upload files to remote servers"
+    },
+    {
+      "title": "Marketers and bloggers",
+      "blurb": "non-technical teams shrinking batches of images quickly with zero accounts or file caps"
+    }
+  ],
+  "not_confused_with": [
+    {
+      "name": "Pixelshrink iOS / unrelated shrink apps",
+      "domain": "",
+      "terms": ["App Store", "iPhone subscription", "in-app purchase"]
+    }
+  ],
+  "competitors": {
+    "TinyPNG": {
+      "domain": "tinypng.com",
+      "aliases": ["Tinify", "TinyJPG"]
+    },
+    "Squoosh": {
+      "domain": "squoosh.app",
+      "aliases": ["Squoosh app", "Google Chrome Labs Squoosh"]
+    },
+    "iLoveIMG": {
+      "domain": "iloveimg.com",
+      "aliases": ["iLoveIMG compressor"]
+    },
+    "Compressor.io": {
+      "domain": "compressor.io",
+      "aliases": []
+    },
+    "ImageOptim": {
+      "domain": "imageoptim.com",
+      "aliases": ["ImageOptim Mac"]
+    }
+  }
+}

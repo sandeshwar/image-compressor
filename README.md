@@ -6,17 +6,18 @@ A local-first image compressor that runs entirely in the browser. No uploads, no
 
 ## What it does
 
-- Accepts JPEG, PNG, WebP, and GIF input.
-- Compresses with adjustable quality, resizing, and output format.
-- Processes files on the device with the File API and Canvas.
+- Accepts JPEG, PNG, WebP, and GIF input (outputs JPEG, PNG, or WebP).
+- Compresses with adjustable quality presets (`Low 60%`, `Balanced 80%`, `High 92%`), automatic lossless PNG slider disable, resizing, and output format controls.
+- Processes files on the device with the File API and Canvas, including a one-click locally synthesized sample image demo.
 - Supports drag and drop, file browsing, and clipboard paste.
-- Shows per-file status, errors, dimensions, and savings.
-- Downloads individual images or a ZIP of all results.
-- Includes a local preview dialog, cancelable progress, and keyboard-friendly controls.
+- Shows per-file status, resized dimensions, inline savings meters, stale-settings detection (`Re-compress`), and clear errors.
+- Downloads individual images or a zero-dependency client-side ZIP of all results.
+- Includes an interactive preview dialog with **Split**, **Side by side**, and **Result** views over a transparency checkerboard, cancelable progress, and keyboard-friendly controls.
 - Pairs inline SVG icons with visible text labels for actions, settings, statuses, and row controls.
-- Works offline after the first visit through a service worker.
-- Has no third-party requests, no fonts or icons from CDNs, and no runtime dependencies.
-- Includes a substantive image compression guide with format and quality guidance, sources, and a citation line.
+- Ships with an architectural light/dark **Darkroom Press** UI, a Carbon + Orange Shrink Frame brand mark, an in-session theme switcher (`theme.js` with no cookies or storage), and locally self-hosted Motion 15 UI transitions (`vendor/motion.js` + `motion-ui.js`) that honor `prefers-reduced-motion`.
+- Works offline after the first visit through a same-origin service worker.
+- Makes zero third-party network requests: no fonts, icons, scripts, or analytics from external CDNs.
+- Includes dedicated reference pages: [formats.html](formats.html), [compare.html](compare.html), [guide.html](guide.html), [faq.html](faq.html), and [privacy.html](privacy.html).
 
 If re-encoding would make a file larger and no resize or format change was requested, PixelShrink keeps the original bytes and labels the row **original kept**.
 
@@ -24,7 +25,7 @@ If re-encoding would make a file larger and no resize or format change was reque
 
 The app is a static page. Image data never leaves the browser because there is no upload endpoint, no server-side processing, and no analytics or advertising code. The page has a strict Content Security Policy, uses no inline executable JavaScript or inline styles (the only inline script block is non-executable JSON-LD metadata), and contains no externally hosted resources.
 
-The interface is intentionally flat: system fonts, solid surfaces, one accent color plus semantic warning and error colors, and no gradients. Icons are inline SVG, paired with visible text where space allows; icon-only controls keep accessible names. No icon font or external icon service is used. This keeps the page small and fast, and keeps the design focused on the tool.
+The interface is intentionally flat: system fonts, solid surfaces, zero CSS gradients, a signal vermilion primary accent, emerald safe/local indicators (including the **Zero-Upload Architecture** card and `LOCAL` status pill), and semantic warning/error colors. Icons are inline SVG, paired with visible text where space allows; icon-only controls keep accessible names. Motion 15.0.3 (MIT) is vendored locally in `vendor/motion.js` for UI transitions only, with no external CDN requests and full `prefers-reduced-motion` support. This keeps the page small, self-contained, and focused on the tool.
 
 Files that are not supported are skipped instead of silently disappearing: the queue shows a visible notice naming them. Files that cannot be decoded get their own failed row and do not stop the rest of the batch.
 
@@ -32,12 +33,13 @@ Files that are not supported are skipped instead of silently disappearing: the q
 
 The site is built for conventional search, answer engines, and generative engines without adding third-party tracking:
 
-- Unique titles, descriptions, canonicals, Open Graph tags, Twitter cards, and `en-GB` hreflang links on indexable pages.
-- A visible answer-first homepage section, a format table, a richer FAQ, and a long-form [guide.html](guide.html).
-- A JSON-LD `@graph` with `Organization`, `WebSite`, `WebPage`, `WebApplication`, `HowTo`, `FAQPage`, `TechArticle`, and `BreadcrumbList` nodes. There are no fabricated ratings or reviews.
-- [llms.txt](llms.txt) with concise entity facts, limitations, citations, and canonical links for language models.
-- `robots.txt` that allows major search and AI crawlers and points to the sitemap and `llms.txt`.
-- `sitemap.xml` covering the compressor, the guide, and the privacy policy.
+- Unique titles, descriptions, canonicals, `en-GB` hreflang links, Open Graph tags, Twitter cards (`twitter:domain`, `twitter:url`, `summary_large_image`), and custom `1200x630` social share cards per page (`og-image.png`, `og-formats.png`, `og-compare.png`, `og-guide.png`, `og-faq.png`, plus `social/og-square.png`).
+- An answer-first homepage with a compact FAQ CTA, plus dedicated [formats.html](formats.html), [compare.html](compare.html) (honest comparison vs. TinyPNG, Squoosh, and CLI tools), [guide.html](guide.html), and [faq.html](faq.html) pages.
+- A JSON-LD `@graph` with `Organization`, `WebSite`, `ImageObject`, `WebPage` (`speakable`), `WebApplication`, `HowTo`, `FAQPage`, `TechArticle`, and `BreadcrumbList` nodes. There are no fabricated ratings or reviews.
+- [llms.txt](llms.txt) and [llms-full.txt](llms-full.txt) with concise and full technical facts, Canvas bounds, honest limitations, comparisons, citations, and canonical links for language models.
+- `robots.txt` allowing major search and AI crawlers and pointing to `sitemap.xml`, `llms.txt`, and `llms-full.txt`.
+- Image-annotated `sitemap.xml` covering all 6 indexable pages (`index.html`, `formats.html`, `compare.html`, `guide.html`, `faq.html`, and `privacy.html`).
+- Answer-engine audit prompts and social launch assets in `aeo/` and `social/`.
 
 The AI crawler allowances are deliberate. If you want to restrict AI training or citation, change the specific `User-agent` groups in `robots.txt`; the rest of the site does not depend on them.
 
@@ -86,21 +88,31 @@ GitHub Pages does not allow custom response headers. The page-level CSP in each 
 ## Project layout
 
 ```text
-index.html          Compressor page
+index.html          Compressor page (split hero, live demo, workspace, pipeline, bento)
+formats.html        JPEG vs. PNG vs. WebP vs. GIF reference and limits
+compare.html        Honest comparison vs. TinyPNG, Squoosh, and CLI tools
 guide.html          Image compression guide (SEO/GEO/AEO content)
+faq.html            Dedicated frequently asked questions page
 privacy.html        Privacy policy
 404.html            Custom not-found page
 llms.txt            Concise LLM-facing facts and canonical links
-robots.txt          Search and AI crawler policy; sitemap reference
-sitemap.xml         Home, guide, and privacy URLs
-styles.css          Flat responsive design system
-script.js           UI state, file handling, compression flow
+llms-full.txt       Complete technical reference for answer engines
+robots.txt          Search and AI crawler policy; sitemap and llms links
+sitemap.xml         Image-annotated sitemap for all 6 indexable pages
+styles.css          Flat Darkroom Press responsive design system
+script.js           UI state, file handling, compression flow, preview modal
 lib.js              Pure helpers: sizing, filenames, CRC32, ZIP writer
+theme.js            In-session light/dark theme toggle (zero storage)
+motion-ui.js        Motion 15 transitions, reveals, scrubber, and counters
+vendor/             Self-hosted Motion 15.0.3 UMD bundle and MIT license
 register-sw.js      Service worker registration
 secure.js           Defensive HTTP -> HTTPS upgrade
-sw.js              Offline app-shell cache
-manifest.json       Web app manifest
-test/               Node test runner tests
+sw.js               Offline app-shell cache
+manifest.json       Web app manifest and Carbon + Orange icons
+og-*.png            Custom 1200x630 Open Graph / Twitter share cards
+aeo/                OpenAEO brand profile and prompt starter kit
+social/             1080x1080 social card and launch copy kit
+test/               Node test runner unit and site-invariant tests
 _headers            Optional security/caching headers
 ```
 
@@ -110,7 +122,7 @@ Current Chrome, Edge, Firefox, and Safari. The app uses ES modules, Canvas, `cre
 
 ## Limitations
 
-- The browser's memory and canvas limits are the only file limits. Extremely large images may be scaled down to fit; the result dimensions are shown in the queue.
+- The browser's memory and Canvas limits (`16,384 px` per side, `64 MP` total area) are the only file limits. Extremely large images are scaled down proportionally to fit; the result dimensions are shown in the queue.
 - GIF and animated WebP input uses the first frame. GIFs are saved as PNG by default so the output is honest about being a still image.
 - JPEG cannot store transparency, so transparent areas become white.
 - If the browser cannot encode a requested output format, it may fall back to PNG; the UI displays the actual format written.

@@ -15,7 +15,7 @@ A local-first image compressor that runs entirely in the browser. No uploads, no
 - Includes an interactive preview dialog with **Split**, **Side by side**, and **Result** views over a transparency checkerboard, cancelable progress, and keyboard-friendly controls.
 - Pairs inline SVG icons with visible text labels for actions, settings, statuses, and row controls.
 - Ships with an architectural light/dark **Darkroom Press** UI, a Carbon + Orange Shrink Frame brand mark, an in-session theme switcher (`theme.js` with no cookies or storage), and locally self-hosted Motion 15 UI transitions (`vendor/motion.js` + `motion-ui.js`) that honor `prefers-reduced-motion`.
-- Works offline after the first visit through a same-origin service worker.
+- Installable Progressive Web App (PWA): works offline after the first visit via a same-origin service worker (`cache-first` for versioned assets, `network-first` for HTML with query-insensitive offline fallback), shows an in-app **Install app** button when supported, prompts gracefully before reloading on updates, displays live **Local / Offline ready** status, provides desktop & mobile install screenshots, quick-launch shortcuts, and OS **Open with PixelShrink** support (`file_handlers` / `launchQueue` for JPEG, PNG, WebP, and GIF without caching user images).
 - Makes zero third-party network requests: no fonts, icons, scripts, or analytics from external CDNs.
 - Includes dedicated reference pages: [formats.html](formats.html), [compare.html](compare.html), [guide.html](guide.html), [faq.html](faq.html), and [privacy.html](privacy.html).
 
@@ -108,7 +108,8 @@ vendor/             Self-hosted Motion 15.0.3 UMD bundle and MIT license
 register-sw.js      Service worker registration
 secure.js           Defensive HTTP -> HTTPS upgrade
 sw.js               Offline app-shell cache
-manifest.json       Web app manifest and Carbon + Orange icons
+manifest.json       Web app manifest (shortcuts, file_handlers, screenshots)
+screenshots/        Desktop (1280x720) and mobile (390x844) PWA screenshots
 og-*.png            Custom 1200x630 Open Graph / Twitter share cards
 aeo/                OpenAEO brand profile and prompt starter kit
 social/             1080x1080 social card and launch copy kit

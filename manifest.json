@@ -1,15 +1,22 @@
 {
   "name": "PixelShrink: Local image compressor",
   "short_name": "PixelShrink",
-  "description": "Compress images on your device. No uploads, accounts, or file limits.",
+  "description": "Compress JPEG, PNG, WebP, and GIF images on your device. No uploads, accounts, or file limits.",
   "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
   "background_color": "#f2f0eb",
   "theme_color": "#1e1e24",
-  "lang": "en",
-  "categories": ["productivity", "utilities"],
+  "lang": "en-GB",
+  "dir": "ltr",
+  "categories": ["productivity", "utilities", "photo"],
+  "handle_links": "preferred",
+  "launch_handler": {
+    "client_mode": ["focus-existing", "auto"]
+  },
   "icons": [
     {
       "src": "./icon-192.png",
@@ -28,6 +35,63 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Compress images",
+      "short_name": "Compress",
+      "description": "Jump straight to the local compressor workspace",
+      "url": "./#image-compressor",
+      "icons": [{ "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Try sample image",
+      "short_name": "Demo",
+      "description": "Load a locally generated sample image to test compression",
+      "url": "./?demo=1",
+      "icons": [{ "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Format reference",
+      "short_name": "Formats",
+      "description": "Compare JPEG, PNG, WebP, and GIF behavior and limits",
+      "url": "./formats.html",
+      "icons": [{ "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "FAQ",
+      "short_name": "FAQ",
+      "description": "Answers on privacy, limits, formats, and offline support",
+      "url": "./faq.html",
+      "icons": [{ "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ],
+  "file_handlers": [
+    {
+      "action": "./#image-compressor",
+      "accept": {
+        "image/jpeg": [".jpg", ".jpeg"],
+        "image/png": [".png"],
+        "image/webp": [".webp"],
+        "image/gif": [".gif"]
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "./screenshots/desktop.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "PixelShrink desktop workspace with live split compare and zero uploads"
+    },
+    {
+      "src": "./screenshots/mobile.png",
+      "sizes": "390x844",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "PixelShrink mobile local image compressor"
     }
   ]
 }

@@ -45,6 +45,13 @@
   Content-Type: application/xml; charset=utf-8
   Cache-Control: public, max-age=3600, must-revalidate
 
+/manifest.json
+  Content-Type: application/manifest+json; charset=utf-8
+  Cache-Control: public, max-age=3600, must-revalidate
+
+/screenshots/*
+  Cache-Control: public, max-age=86400, must-revalidate
+
 /og-image.png
   Cache-Control: public, max-age=86400, must-revalidate
 

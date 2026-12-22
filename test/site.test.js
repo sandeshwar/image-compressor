@@ -187,6 +187,8 @@ test('service worker precaches existing, version-matched assets', function () {
     });
 
     assert.match(sw, /skipWaiting\(\)/);
+    assert.match(sw, /SKIP_WAITING/);
+    assert.match(sw, /ignoreSearch:\s*true/);
     assert.match(sw, /clients\.claim\(\)/);
     assert.match(sw, /caches\.delete/);
 });
@@ -195,6 +197,8 @@ test('manifest uses existing PNG icons and relative navigation', function () {
     const manifest = JSON.parse(read('manifest.json'));
     assert.ok(manifest.start_url.startsWith('./'));
     assert.ok(manifest.scope.startsWith('./'));
+    assert.equal(manifest.display, 'standalone');
+    assert.ok(manifest.launch_handler && Array.isArray(manifest.launch_handler.client_mode));
     assert.ok(manifest.icons.some(function (icon) { return icon.sizes === '192x192'; }));
     assert.ok(manifest.icons.some(function (icon) { return icon.sizes === '512x512'; }));
     assert.ok(manifest.icons.some(function (icon) { return icon.purpose === 'maskable'; }));
@@ -205,6 +209,49 @@ test('manifest uses existing PNG icons and relative navigation', function () {
         const bytes = readFileSync(file);
         assert.deepEqual(Array.from(bytes.subarray(0, 8)), [137, 80, 78, 71, 13, 10, 26, 10]);
     });
+
+    assert.ok(Array.isArray(manifest.shortcuts) && manifest.shortcuts.length >= 2);
+    manifest.shortcuts.forEach(function (shortcut) {
+        assert.ok(shortcut.url.startsWith('./'), 'shortcut URL should be relative: ' + shortcut.url);
+        const target = localPath(shortcut.url) || 'index.html';
+        assert.ok(existsSync(path.join(root, target)), 'shortcut target missing: ' + shortcut.url);
+    });
+
+    assert.ok(Array.isArray(manifest.file_handlers) && manifest.file_handlers.length >= 1);
+    assert.ok(manifest.file_handlers[0].accept['image/jpeg']);
+    assert.ok(manifest.file_handlers[0].accept['image/png']);
+    assert.ok(manifest.file_handlers[0].accept['image/webp']);
+    assert.ok(manifest.file_handlers[0].accept['image/gif']);
+
+    assert.ok(Array.isArray(manifest.screenshots) && manifest.screenshots.length >= 2);
+    assert.ok(manifest.screenshots.some(function (shot) { return shot.form_factor === 'wide'; }));
+    assert.ok(manifest.screenshots.some(function (shot) { return shot.form_factor === 'narrow'; }));
+    manifest.screenshots.forEach(function (shot) {
+        const file = path.join(root, localPath(shot.src));
+        assert.ok(existsSync(file), 'manifest screenshot missing ' + shot.src);
+        const bytes = readFileSync(file);
+        assert.deepEqual(Array.from(bytes.subarray(0, 8)), [137, 80, 78, 71, 13, 10, 26, 10]);
+    });
+});
+
+test('PWA meta tags and install hooks are present', function () {
+    pages.forEach(function (page) {
+        const html = read(page);
+        assert.ok(html.includes('name="mobile-web-app-capable" content="yes"'), page + ' missing mobile-web-app-capable');
+        assert.ok(html.includes('name="apple-mobile-web-app-capable" content="yes"'), page + ' missing apple-mobile-web-app-capable');
+        assert.ok(html.includes('name="apple-mobile-web-app-title" content="PixelShrink"'), page + ' missing apple-mobile-web-app-title');
+        assert.ok(html.includes('data-install-app'), page + ' missing data-install-app button');
+    });
+
+    const swReg = read('register-sw.js');
+    assert.ok(swReg.includes('beforeinstallprompt'));
+    assert.ok(swReg.includes('appinstalled'));
+    assert.ok(swReg.includes('SKIP_WAITING'));
+    assert.equal(swReg.includes('innerHTML'), false);
+    assert.equal(swReg.includes('localStorage'), false);
+
+    const script = read('script.js');
+    assert.ok(script.includes('launchQueue'));
 });
 
 test('HTML asset versions match across pages and the service worker', function () {

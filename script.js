@@ -12,7 +12,7 @@ import {
     qualityRatio,
     resolveOutputType,
     uniqueFilename
-} from './lib.js?v=20261228';
+} from './lib.js?v=20261229';
 
 const EXTENSION_TYPES = new Map([
     ['jpg', 'image/jpeg'],
@@ -239,6 +239,37 @@ function bindEvents() {
     document.addEventListener('drop', handleDrop);
     document.addEventListener('paste', handlePaste);
     window.addEventListener('pagehide', handlePageHide);
+
+    if ('launchQueue' in window && typeof window.launchQueue.setConsumer === 'function') {
+        window.launchQueue.setConsumer(async function (launchParams) {
+            if (!launchParams || !Array.isArray(launchParams.files) || !launchParams.files.length) return;
+            const launchedFiles = [];
+            for (let i = 0; i < launchParams.files.length; i += 1) {
+                try {
+                    const file = await launchParams.files[i].getFile();
+                    if (file) launchedFiles.push(file);
+                } catch (error) {
+                    // Ignore unreadable file handles without stopping the rest.
+                }
+            }
+            if (launchedFiles.length) {
+                addFiles(launchedFiles);
+            }
+        });
+    }
+
+    try {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('demo') === '1') {
+            params.delete('demo');
+            const qs = params.toString();
+            const nextUrl = window.location.pathname + (qs ? '?' + qs : '') + window.location.hash;
+            window.history.replaceState(null, '', nextUrl);
+            loadSampleImage();
+        }
+    } catch (error) {
+        // Ignore malformed query parameters.
+    }
 }
 
 function isBusy() {

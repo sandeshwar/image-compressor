@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob:; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
     <meta name="referrer" content="no-referrer">
     <meta name="color-scheme" content="light dark">
@@ -39,18 +39,22 @@
 
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2f0eb">
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0a0c">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="PixelShrink">
 
     <link rel="icon" href="./favicon.ico" sizes="any">
     <link rel="icon" href="./favicon.svg" type="image/svg+xml">
     <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
     <link rel="apple-touch-icon" href="./apple-touch-icon.png">
     <link rel="manifest" href="./manifest.json">
-    <script src="./secure.js?v=20261228"></script>
-    <link rel="stylesheet" href="./styles.css?v=20261228">
-    <script src="./vendor/motion.js?v=20261228" defer></script>
-    <script src="./register-sw.js?v=20261228" defer></script>
-    <script src="./theme.js?v=20261228" defer></script>
-    <script src="./motion-ui.js?v=20261228" defer></script>
+    <script src="./secure.js?v=20261229"></script>
+    <link rel="stylesheet" href="./styles.css?v=20261229">
+    <script src="./vendor/motion.js?v=20261229" defer></script>
+    <script src="./register-sw.js?v=20261229" defer></script>
+    <script src="./theme.js?v=20261229" defer></script>
+    <script src="./motion-ui.js?v=20261229" defer></script>
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -237,6 +241,7 @@
                 <a href="./guide.html">Guide</a>
                 <a href="./faq.html">FAQ</a>
                 <a href="./privacy.html">Privacy</a>
+                <button type="button" class="footer-install-btn" data-install-app hidden>Install app</button>
                 <a href="https://github.com/sandeshwar/image-compressor" target="_blank" rel="noopener noreferrer">Source code</a>
                 <a href="https://github.com/sandeshwar/image-compressor/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT license</a>
             </nav>
